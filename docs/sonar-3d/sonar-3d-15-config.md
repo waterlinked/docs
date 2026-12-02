@@ -60,11 +60,24 @@ Displays various version and hardware readouts from your Sonar. The changelog ca
 
 The changelog only shows the latest changes for the firmware version currently installed. Use the [firmware upgrader](#firmware) to see if there are newer versions available.
 
+### Firmware
+
+Allows for upgrading the Sonar's firmware. Click the **Firmware upgrade** button on the **About** page to open a new tab to the firmware updater.
+
+![Upgrade firmware](../img/Sonar-3D-15-config-advanced-firmware.png)
+
+The firmware upgrader allows for automatically checking and upgrading the Sonar firmware if neccessary. This requires a working Internet connection to work. Alternatively, an offline (manual) upgrade can be used. [Read more about offline firmware upgrades](../sonar-3d/sonar-3d-15-software-update.md#offline-software-update).
+
+If needed, follow the steps to complete the upgrade. Upon completion, the Sonar will reset all settings back to factory default and restart. Firmware upgrade can take a couple of minutes.
+
+!!! Important
+    Keep the Sonar submerged in water to ensure a proper operational temperature during upgrade. Failure to do so may render your Sonar in an inoperable state.
+
 ## Advanced
 
 Various advanced settings related to maintenance and troubleshooting the Sonar 3D-15. Toggle the display of these settings by clicking the "Show / Hide" button.
 
-![Advanced Settings](../img/Sonar-3D-15-config-advanced.png)
+You can [preview the advanced settings on the demo site](https://sonar.demo.waterlinked.com/#/config).
 
 ### Blink
 
@@ -76,19 +89,6 @@ Restarts the Sonar. Restarts usually take between 30 seconds to a minute to comp
 
 !!! Note
     Some settings are preserved on restart. These are Network, Time and Integration API settings. Other settings may need to be set again after restart. See each respective section for further details.
-
-### Firmware
-
-Allows for upgrading the Sonar's firmware. Click the button to open a new tab to the firmware updater.
-
-![Upgrade firmware](../img/Sonar-3D-15-config-advanced-firmware.png)
-
-The firmware upgrader allows for automatically checking and upgrading the Sonar firmware if neccessary. This requires a working Internet connection to work. Alternatively, an offline (manual) upgrade can be used. [Read more about offline firmware upgrades](../sonar-3d/sonar-3d-15-software-update.md#offline-software-update).
-
-If needed, follow the steps to complete the upgrade. Upon completion, the Sonar will reset all settings back to factory default and restart. Firmware upgrade can take a couple of minutes.
-
-!!! Important
-    Keep the Sonar submerged in water to ensure a proper operational temperature during upgrade. Failure to do so may render your Sonar in an inoperable state.
 
 ### Download Diagnostics
 
