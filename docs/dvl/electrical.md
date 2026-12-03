@@ -15,7 +15,7 @@ Most wiring is common across the DVL models. The serial electrical interface dif
 | Visualization | LED signal | Description |
 | :---: | :--- | :--- |
 | <span class="swatch swatch-round c-ledoff"></span> | **No green light** | Power is off. |
-| <span class="swatch swatch-round c-ledon"></span> | **Fixed green light** | The DVL is powering on. Depending on configuration it can take ~30-60 seconds to power on. |
+| <span class="swatch swatch-round c-ledon"></span> | **Fixed green light** | The DVL is powering on. This takes about 30 seconds. |
 | <span class="swatch swatch-round c-ledon"></span> <span class="swatch swatch-round c-ledoff"></span> <span class="swatch swatch-round c-ledoff"></span> <span class="swatch swatch-round c-ledoff"></span> | **Flashing green light** (mostly off, slow) | DVL looking for bottom lock. |
 | <span class="swatch swatch-round c-ledon"></span> <span class="swatch swatch-round c-ledon"></span> <span class="swatch swatch-round c-ledon"></span> <span class="swatch swatch-round c-ledoff"></span> | **Flashing green light** (mostly on, slow) | DVL has bottom lock. |
 | <span class="swatch swatch-round c-ledon"></span> <span class="swatch swatch-round c-ledoff"></span> <span class="swatch swatch-round c-ledon"></span> <span class="swatch swatch-round c-ledoff"></span> | **Flashing green light** (fast) | DVL is in [thermal shutdown](how-to-diagnose.md#thermal-shutdown). |
