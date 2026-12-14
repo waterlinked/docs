@@ -36,7 +36,7 @@ The IP address of the Sonar 3D-15 can be configured in two ways via the web [GUI
 After the IP configuration of the Sonar 3D-15 is modified, the Sonar 3D-15 needs to be rebooted for the settings take effect.
 
 !!! Note
-    The boot time, i.e. the time it takes from the Sonar 3D-15 receives power until it starts operating normally, will depend upon the IP configuration. Using the [fallback IP](#fallback-ip), the boot time can be as much as 1 min 30 sec, whilst it can be as low as 20 sec with a static IP.
+    The Sonar 3D-15 takes about 30 seconds to boot, i.e. from it receives power until it starts operating normally.
 
 ## UDP multicast
 

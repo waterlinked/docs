@@ -52,7 +52,7 @@ The DVL IP configuration can be changed in the web GUI:
 After changing the IP configuration, reboot the DVL for the settings to take effect.
 
 !!! note
-    Boot time depends on IP configuration. Using the fallback IP, boot time can be as much as 1 min 30 sec. With static IP, it can be as low as 20 sec.
+    The DVL takes about 30 seconds to boot, i.e. from it receives power until it starts operating normally.
 
 ## TCP data stream
 

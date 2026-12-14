@@ -18,10 +18,9 @@ Keeping your Sonar 3D-15 up to date is highly recommended. You can update the so
 !!! Note
     If you are using a personal computer, you may need to bridge your computer’s network interfaces (e.g., Wi-Fi to Ethernet) so that the Sonar 3D-15 can reach the internet.
 
-2. **Access the Sonar GUI**  
-   In your web browser, go to:  http://[IP_ADDRESS_OF_THE_SONAR]:9000/#/
-   or
-   navigate to “Advanced → config → Diagnostics (Show) → Firmware upgrade”
+2. **Open the firmware upgrader**  
+   In the Sonar GUI, navigate to **Settings → Go to sonar config → About → Firmware upgrade**,
+   or go directly to http://[IP_ADDRESS_OF_THE_SONAR]:9000/#/ in your web browser.
 
 
 3. **Check and Install**  
@@ -32,7 +31,7 @@ The GUI automatically checks for new software versions. If an update is found, f
 ## Offline Software Update
 
 1. **Get Current Version and Chip ID**  
-In the Sonar GUI, select “Advanced → config → About this Sonar” to note the current software version and the **Chip ID**.
+In the Sonar GUI, select **Settings → Go to sonar config → About** to note the current software version and the **Chip ID**.
 
 2. **Download the Update Package**  
 Visit the [update server](https://update.waterlinked.com/) to locate the correct `.wlup` file for your Sonar’s Chip ID. Confirm that the downloaded version is newer than your current version.
@@ -40,7 +39,7 @@ Visit the [update server](https://update.waterlinked.com/) to locate the correct
 3. **Set System Time (If Needed)**  
 If you encounter an error (e.g., `Failed: Error upgrading: resize: non-zero exit code: exit status 1`), you must set the system time:
 
-    - Open the Sonar GUI and select **Advanced** → **Config**
+    - Open the Sonar GUI and select **Settings** → **Go to sonar config**
     - Under **Time** choose **use computer time** and click **save**.
 
 4. **Upload the Update File**  
