@@ -52,7 +52,7 @@ PD4 and PD6 are also supported over TCP for all DVL models. See [PD formats](dvl
 
 A velocity-and-transducer report is sent for each velocity calculation of the DVL. The rate depends on the altitude of the DVL (distance to the sea bottom or other reflecting surface), but will be in the range 2-15 Hz.
 
-The X, Y, and Z axes are with respect to [body frame](axes.md#body-frame) of the DVL, or the [vehicle frame](axes.md#vehicle-frame) if the DVL is mounted on a vehicle at an angle, specified as a 'mounting rotation offset', from the forward axis of the vehicle.
+The X, Y, and Z axes are with respect to [body frame](axes.md#body-frame) of the DVL, or the [vehicle frame](axes.md#vehicle-frame) if the DVL is mounted on a vehicle at an angle, specified as a 'mounting rotation offset', from the forward axis of the vehicle. The velocity report is not compensated for roll and pitch, see [Axes](axes.md#mounting-offset-in-pitch-and-roll). Roll, pitch and yaw are only output in the [dead reckoning report](#dead-reckoning-report).
 
 The messages are delimited by newline.
 
@@ -64,7 +64,7 @@ The messages are delimited by newline.
 | vz | Velocity in z direction (m/s) |
 | fom | Figure of merit, a measure of the accuracy of the velocities (m/s) |
 | covariance | Covariance matrix for the velocities. The figure of merit is calculated from this (entries in (m/s)^2) |
-| altitude | Distance to the reflecting surface along the Z axis (m) |
+| altitude | Distance to the reflecting surface along the Z axis of the DVL (m). Not compensated for roll and pitch, see [Axes](axes.md#mounting-offset-in-pitch-and-roll). |
 | transducers | Is a list containing information from each transducer: [`id`, velocity (m/s), distance (m), rssi (dBm), nsd (dBm), `beam_valid` (True/False)] |
 | velocity_valid | If true, the DVL has a lock on the reflecting surface, and the altitude and velocities are valid (True/False) |
 | status | 8 bit status mask. Bit 0 is set to 1 for high temperature and DVL will soon enter thermal shutdown. Remaining bits are reserved for future use. |

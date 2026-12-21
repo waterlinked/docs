@@ -109,7 +109,7 @@ wrs,1776409079,y,192.168.0.10,45
 
 A velocity report is output for each velocity calculation of the DVL. The rate depends on the model, altitude, and configuration. See the model page and [Range mode](range-mode.md) for product-specific operating limits.
 
-The X, Y, and Z axes are with respect to the [body frame](axes.md#body-frame) of the DVL, or the [vehicle frame](axes.md#vehicle-frame) if the DVL is mounted on a vehicle at an angle, specified as a mounting rotation offset, from the forward axis of the vehicle.
+The X, Y, and Z axes are with respect to the [body frame](axes.md#body-frame) of the DVL, or the [vehicle frame](axes.md#vehicle-frame) if the DVL is mounted on a vehicle at an angle, specified as a mounting rotation offset, from the forward axis of the vehicle. The velocity report is not compensated for roll and pitch, see [Axes](axes.md#mounting-offset-in-pitch-and-roll). Roll, pitch and yaw are only output in the [dead reckoning report](#dead-reckoning-report-wrp).
 
 The report has the following format:
 `wrz,`*[vx],[vy],[vz],[valid],[altitude],[fom],[covariance],[time_of_validity],[time_of_transmission],[time],[status]*
@@ -121,7 +121,7 @@ The report has the following format:
 | vy | Velocity in y direction (m/s) |
 | vz | Velocity in z direction (m/s) |
 | valid | If `y`, the DVL has a lock on the reflecting surface, and the altitude and velocities are valid (y/n) |
-| altitude | Measured altitude to the bottom (m) |
+| altitude | Distance to the reflecting surface along the Z axis of the DVL (m). Not compensated for roll and pitch, see [Axes](axes.md#mounting-offset-in-pitch-and-roll). |
 | fom | Figure of merit, a measure of the accuracy of the velocities (m/s) |
 | covariance | Covariance matrix for the velocities. The figure of merit is calculated from this. 9 entries ((m/s)^2) separated by ; |
 | time_of_validity | Timestamp of the surface reflection, aka 'center of ping' (Unix timestamp in microseconds) |
@@ -139,7 +139,7 @@ wrz,0.120,-0.400,2.000,y,1.30,1.855,1e-07;0;1.4;0;1.2;0;0.2;0;1e+09,7,14,123.00,
 
 A velocity report is output for each velocity calculation of the DVL in this format when water tracking is activated. The update rate will be 2 Hz.
 
-The X, Y, and Z axes are with respect to the [body frame](axes.md#body-frame) of the DVL, or the [vehicle frame](axes.md#vehicle-frame) if the DVL is mounted on a vehicle at an angle, specified as a mounting rotation offset, from the forward axis of the vehicle.
+The X, Y, and Z axes are with respect to the [body frame](axes.md#body-frame) of the DVL, or the [vehicle frame](axes.md#vehicle-frame) if the DVL is mounted on a vehicle at an angle, specified as a mounting rotation offset, from the forward axis of the vehicle. The velocity report is not compensated for roll and pitch, see [Axes](axes.md#mounting-offset-in-pitch-and-roll). Roll, pitch and yaw are only output in the [dead reckoning report](#dead-reckoning-report-wrp).
 
 The report has the following format:
 `wrs,`*[vx],[vy],[vz],[valid],[fom],[covariance],[time_of_validity],[time_of_transmission],[time],[status]*

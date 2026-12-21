@@ -361,3 +361,15 @@ Applies to: all DVL models
 Yes. Settings are stored in the DVL and kept across reboots, power cycles, and software updates to a newer version. Only a factory reset clears them.
 
 We still recommend opening the configuration page after a software update and checking that the settings are as expected. See [Settings are saved](configuration.md#settings-are-saved) and [Software updates](sw-update.md).
+
+---
+
+## 36. Is the altitude or velocity compensated for roll and pitch? { #is-the-altitude-or-velocity-compensated-for-roll-and-pitch }
+
+Applies to: all DVL models
+
+No. `altitude` is the distance to the reflecting surface along the Z axis of the DVL, and `vx`, `vy` and `vz` are given in the frame of the DVL. Roll, pitch and yaw are only output in the dead reckoning report.
+
+To get the height above the seabed in the world frame, correct for tilt with your own attitude source.
+
+See [Roll and pitch](axes.md#mounting-offset-in-pitch-and-roll).

@@ -1,6 +1,6 @@
 # Axes
 
-The axis convention is the same for all DVL models. Velocities and dead reckoning output use the vehicle frame. By default, the vehicle frame is the same as the body frame, but it can be adjusted to allow flexible mounting on the vehicle.
+The axis convention is the same for all DVL models. Velocities and dead reckoning output use the vehicle frame. By default, the vehicle frame is the same as the body frame, but it can be adjusted to allow flexible mounting on the vehicle. The velocity report is not compensated for roll and pitch, see [Roll and pitch](#mounting-offset-in-pitch-and-roll).
 
 ## Body frame
 
@@ -9,6 +9,8 @@ The DVL outputs velocity in a right-handed body frame:
 * **x** points forward.
 * **y** points right (starboard).
 * **z** points down, toward the transducers (the metal back plate faces up).
+
+The body frame is fixed to the DVL and tilts with it. The velocity report is not compensated for roll and pitch, see [Roll and pitch](#mounting-offset-in-pitch-and-roll).
 
 Seen from above, with forward pointing up and ⊗ marking the **z** axis (pointing into the page, toward the seabed), the two model groups indicate forward differently:
 
@@ -160,8 +162,41 @@ For example:
 * If the DVL is mounted back-to-front (cable aligned with the forward axis of the vehicle), the mounting rotation offset should be set to 180 degrees.
 * If the A50/A125 is mounted with the LED at 90 degrees clockwise from the forward axis of the vehicle, the mounting rotation offset should be set to 90 degrees.
 
-## Mounting offset in pitch and roll
+## Roll and pitch { #mounting-offset-in-pitch-and-roll }
 
-This is possible, but the translation will have to be done by the user as there are no internal functions to compensate for this.
+The DVL gives the velocity report in its own frame. It does not apply roll and pitch to the report. This is the case when the DVL is mounted with a fixed tilt on the vehicle, and when the vehicle rolls and pitches during operation. It applies to all DVL models, including the 4,000 m versions of the DVL A100 and DVL A250, on both Ethernet and serial.
 
-The DVL will always assume it is facing perpendicular to the surface.
+* `vx`, `vy` and `vz` are given in the [body frame](#body-frame). With a mounting rotation offset, the DVL rotates them around the Z axis into the [vehicle frame](#vehicle-frame). This is the only rotation the DVL applies. It never rotates the velocities to a world frame or a levelled frame, also on a DVL with an integrated IMU/AHRS. `vz` is always along the Z axis of the DVL.
+* `altitude` is the distance to the reflecting surface along the Z axis of the DVL. It is not the vertical height above the seabed in the world frame.
+* Roll, pitch and yaw are only output in the dead reckoning report.
+
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 150" fill="currentColor" font-size="0.3em" text-anchor="middle">
+  <defs>
+    <marker id="tilt-arrow" markerWidth="6" markerHeight="6" refX="4.5" refY="3" orient="auto">
+      <path d="M0,0 L6,3 L0,6 Z"/>
+    </marker>
+  </defs>
+  <line x1="20" y1="130" x2="180" y2="130" stroke="currentColor" stroke-width="0.7"/>
+  <text x="160" y="138">Seabed</text>
+  <g transform="rotate(-25, 70, 35)">
+    <path d="M51.1,23.3 L51.1,28.6 L64.6,35 L75.4,35 L88.9,28.6 L88.9,23.3 Z" fill="none" stroke="currentColor" stroke-width="0.7"/>
+    <rect x="51.1" y="21.9" width="37.8" height="1.4" fill="none" stroke="currentColor" stroke-width="0.7"/>
+  </g>
+  <text x="50" y="17">DVL</text>
+  <line x1="70" y1="35" x2="70" y2="130" stroke="currentColor" stroke-width="0.5" stroke-dasharray="2,1.5"/>
+  <line x1="70" y1="35" x2="113.4" y2="128" stroke="currentColor" stroke-width="0.7" marker-end="url(#tilt-arrow)"/>
+  <path d="M 70 65 A 30 30 0 0 0 82.7 62.2" fill="none" stroke="currentColor" stroke-width="0.5"/>
+  <text x="78" y="73">Tilt</text>
+  <text x="66" y="100" text-anchor="end">Vertical height</text>
+  <text x="103" y="92" text-anchor="start">altitude (along z)</text>
+</svg>
+
+The mounting rotation offset only covers rotation around the Z axis. A mounting offset in roll or pitch cannot be entered in the DVL, so the receiving system must do that rotation.
+
+To get the height above the seabed in the world frame, correct `altitude` for tilt with roll and pitch from your own attitude source. Over a flat seabed, this is a good approximation:
+
+```text
+height = altitude * cos(roll) * cos(pitch)
+```
+
+Over a sloping or uneven seabed, the result is approximate. The distance measured by each transducer can be used instead. It is in the `transducers` list of the velocity-and-transducer report in the TCP JSON API, and in the transducer report (`wru`) of the serial protocol.
