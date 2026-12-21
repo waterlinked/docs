@@ -76,7 +76,28 @@ RIP2 supports several Protobuf-encoded messages. See [Protobuf packet descriptio
 - `radius = pixelValue * imagePixelScale`.
 
 #### `ImuBatch`
-- Measurements of specific force and rate of turn from an internal IMU, sampled at 100 Hz. The sonar does not filter or resample the data.
+The sonar has an internal IMU that measures specific force and rate of turn 100 times per second. The sonar collects these samples and sends them in batches. Each `ImuBatch` message holds the samples taken since the previous message, and every sample has its own timestamp.
+
+| Property | Value |
+|-|-|
+| IMU sample rate | 100 Hz, one sample every 10 ms |
+| `ImuBatch` message rate | About 10 messages per second. The rate is not fixed |
+| Samples per `ImuBatch` message | 2 or more, given by the `samples` field |
+| Latency | Below 100 ms during normal operation |
+
+!!! Note
+    The IMU sample rate and the `ImuBatch` message rate are two different numbers. The IMU samples at 100 Hz. The sonar sends about 10 `ImuBatch` messages per second, each with several samples.
+
+To get the full 100 Hz series from the batches:
+
+1. Read `samples` to get the number of samples in the message. The number varies from message to message.
+2. For sample number `i`, counting from 0, read the time from `timestamp[i]` and the x, y, z values from index `3*i`, `3*i + 1` and `3*i + 2` of `specific_force` and `rate_of_turn`.
+3. Append the samples from each new message to the samples you already have.
+4. Check `batch_sequence_id`. It increases by one for each message, so a gap means a message was lost.
+
+Details:
+
+- The sonar does not filter or resample the data.
 - The IMU itself outputs each sample as an average over the 10 ms sample period ending at its timestamp, not an instantaneous reading. To integrate, multiply each sample by 10 ms and sum. The result is valid at the timestamp of the last sample used.
 - `specific_force` and `rate_of_turn` are flat arrays with three values per sample, in x, y, z order, in m/s² and rad/s. Axes follow the sonar coordinate conventions below.
 - Measurements are made at the position of the internal IMU within the sonar. The position offset relative to point cloud origin is -22 mm in x, -46 mm in y and -3 mm in z.
