@@ -5985,8 +5985,47 @@
 <li><code>radius = pixelValue * imagePixelScale</code>.</li>
 </ul>
 <h4 id="imubatch"><code>ImuBatch</code><a class="headerlink" href="#imubatch" title="Permanent link">🔗</a></h4>
+<p>The sonar has an internal IMU that measures specific force and rate of turn 100 times per second. The sonar collects these samples and sends them in batches. Each <code>ImuBatch</code> message holds the samples taken since the previous message, and every sample has its own timestamp.</p>
+<table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>IMU sample rate</td>
+<td>100 Hz, one sample every 10 ms</td>
+</tr>
+<tr>
+<td><code>ImuBatch</code> message rate</td>
+<td>About 10 messages per second. The rate is not fixed</td>
+</tr>
+<tr>
+<td>Samples per <code>ImuBatch</code> message</td>
+<td>2 or more, given by the <code>samples</code> field</td>
+</tr>
+<tr>
+<td>Latency</td>
+<td>Below 100 ms during normal operation</td>
+</tr>
+</tbody>
+</table>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>The IMU sample rate and the <code>ImuBatch</code> message rate are two different numbers. The IMU samples at 100 Hz. The sonar sends about 10 <code>ImuBatch</code> messages per second, each with several samples.</p>
+</div>
+<p>To get the full 100 Hz series from the batches:</p>
+<ol>
+<li>Read <code>samples</code> to get the number of samples in the message. The number varies from message to message.</li>
+<li>For sample number <code>i</code>, counting from 0, read the time from <code>timestamp[i]</code> and the x, y, z values from index <code>3*i</code>, <code>3*i + 1</code> and <code>3*i + 2</code> of <code>specific_force</code> and <code>rate_of_turn</code>.</li>
+<li>Append the samples from each new message to the samples you already have.</li>
+<li>Check <code>batch_sequence_id</code>. It increases by one for each message, so a gap means a message was lost.</li>
+</ol>
+<p>Details:</p>
 <ul>
-<li>Measurements of specific force and rate of turn from an internal IMU, sampled at 100 Hz. The sonar does not filter or resample the data.</li>
+<li>The sonar does not filter or resample the data.</li>
 <li>The IMU itself outputs each sample as an average over the 10 ms sample period ending at its timestamp, not an instantaneous reading. To integrate, multiply each sample by 10 ms and sum. The result is valid at the timestamp of the last sample used.</li>
 <li><code>specific_force</code> and <code>rate_of_turn</code> are flat arrays with three values per sample, in x, y, z order, in m/s² and rad/s. Axes follow the sonar coordinate conventions below.</li>
 <li>Measurements are made at the position of the internal IMU within the sonar. The position offset relative to point cloud origin is -22 mm in x, -46 mm in y and -3 mm in z.</li>
