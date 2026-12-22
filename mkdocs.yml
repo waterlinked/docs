@@ -185,10 +185,10 @@ plugins:
           - modem-m16/modem-m16-troubleshooting.md
           - modem-m16/modem-m16-faq.md
         I/O interface cards:
-          - io-interface-cards/io-interface-rev2.md
-          - io-interface-cards/io-interface-rev3.md
-          - io-interface-cards/io-interface-rev4.md
           - io-interface-cards/io-interface-rev6.md
+          - io-interface-cards/io-interface-rev4.md
+          - io-interface-cards/io-interface-rev3.md
+          - io-interface-cards/io-interface-rev2.md
         Retired products:
           - explorer-kit/quickstart.md: "Retired product: Underwater GPS Explorer Kit"
           - explorer-kit/introduction.md: "Retired product: Underwater GPS Explorer Kit"
@@ -374,11 +374,12 @@ nav:
           - Introduction: modem-m64/modem-m64.md
           - Protocol: modem-m64/modem-m64-protocol.md
 
+  # Newest revision first: the first page is the one that opens from the "I/O interface cards" tab.
   - I/O interface cards: 
-      - Revision 2: io-interface-cards/io-interface-rev2.md
-      - Revision 3: io-interface-cards/io-interface-rev3.md
-      - Revision 4: io-interface-cards/io-interface-rev4.md
       - Revision 6: io-interface-cards/io-interface-rev6.md
+      - Revision 4: io-interface-cards/io-interface-rev4.md
+      - Revision 3: io-interface-cards/io-interface-rev3.md
+      - Revision 2: io-interface-cards/io-interface-rev2.md
 
 
 copyright: © Water Linked 2018-2026
