@@ -6,6 +6,8 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
+        <meta name="description" content="Describes the Water Linked DVL serial protocol for DVL A50 and DVL A125. For PD4 and PD6 output formats, see PD formats.">
+      
       
       
         <link rel="canonical" href="https://docs.waterlinked.com/dvl/dvl-serial-protocol/">
@@ -24,10 +26,12 @@
       <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.0">
     
     
-      
-        <title>A50/A125 - Water Linked Documentation</title>
-      
+  
     
+    
+    <title>A50/A125 - DVL - Water Linked Documentation</title>
+  
+
     
       <link rel="stylesheet" href="../../assets/stylesheets/main.618322db.min.css">
       
@@ -348,7 +352,7 @@
     
     
       <li class="md-tabs__item">
-        <a href="../../io-interface-cards/io-interface-rev2/" class="md-tabs__link">
+        <a href="../../io-interface-cards/io-interface-rev6/" class="md-tabs__link">
           
   
   
@@ -5710,42 +5714,14 @@
   
   
     <li class="md-nav__item">
-      <a href="../../io-interface-cards/io-interface-rev2/" class="md-nav__link">
+      <a href="../../io-interface-cards/io-interface-rev6/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    Revision 2
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../io-interface-cards/io-interface-rev3/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Revision 3
+    Revision 6
   
 
     
@@ -5794,14 +5770,42 @@
   
   
     <li class="md-nav__item">
-      <a href="../../io-interface-cards/io-interface-rev6/" class="md-nav__link">
+      <a href="../../io-interface-cards/io-interface-rev3/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    Revision 6
+    Revision 3
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../io-interface-cards/io-interface-rev2/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Revision 2
   
 
     
@@ -6470,7 +6474,7 @@ is CRC-8 and it is formatted as a hexadecimal number using 2 lower-case characte
 </code></pre></div></p>
 <h3 id="velocity-report-wrz">Velocity report (wrz)<a class="headerlink" href="#velocity-report-wrz" title="Permanent link">🔗</a></h3>
 <p>A velocity report is output for each velocity calculation of the DVL. The rate depends on the altitude of the DVL (distance to the sea bottom or other reflecting surface), but will be in the range 2-15 Hz.</p>
-<p>The X, Y, and Z axes are with respect to <a href="../axes/#body-frame">body frame</a> of the DVL, or the <a href="../axes/#vehicle-frame">vehicle frame</a> if the DVL is mounted on a vehicle at an angle, specified as a 'mounting rotation offset', from the forward axis of the vehicle.</p>
+<p>The X, Y, and Z axes are with respect to <a href="../axes/#body-frame">body frame</a> of the DVL, or the <a href="../axes/#vehicle-frame">vehicle frame</a> if the DVL is mounted on a vehicle at an angle, specified as a 'mounting rotation offset', from the forward axis of the vehicle. The velocity report is not compensated for roll and pitch, see <a href="../axes/#mounting-offset-in-pitch-and-roll">Axes</a>. Roll, pitch and yaw are only output in the <a href="#dead-reckoning-report-wrp">dead reckoning report</a>.</p>
 <p>The report has the following format:
 <code>wrz,</code>*[vx],[vy],[vz],[valid],[altitude],[fom],[covariance],[time_of_validity],[time_of_transmission],[time],[status]</p>
 <table>
@@ -6499,7 +6503,7 @@ is CRC-8 and it is formatted as a hexadecimal number using 2 lower-case characte
 </tr>
 <tr>
 <td>altitude</td>
-<td>Measured altitude to the bottom (m)</td>
+<td>Distance to the reflecting surface along the Z axis of the DVL (m). Not compensated for roll and pitch, see <a href="../axes/#mounting-offset-in-pitch-and-roll">Axes</a>.</td>
 </tr>
 <tr>
 <td>fom</td>
@@ -6532,7 +6536,7 @@ is CRC-8 and it is formatted as a hexadecimal number using 2 lower-case characte
 </code></pre></div>
 <h3 id="velocity-report-wrs">Velocity report (wrs)<a class="headerlink" href="#velocity-report-wrs" title="Permanent link">🔗</a></h3>
 <p>A velocity report is output for each velocity calculation of the DVL in this format when water tracking is activated. The update rate will be 2 Hz.</p>
-<p>The X, Y, and Z axes are with respect to <a href="../axes/#body-frame">body frame</a> of the DVL, or the <a href="../axes/#vehicle-frame">vehicle frame</a> if the DVL is mounted on a vehicle at an angle, specified as a 'mounting rotation offset', from the forward axis of the vehicle.</p>
+<p>The X, Y, and Z axes are with respect to <a href="../axes/#body-frame">body frame</a> of the DVL, or the <a href="../axes/#vehicle-frame">vehicle frame</a> if the DVL is mounted on a vehicle at an angle, specified as a 'mounting rotation offset', from the forward axis of the vehicle. The velocity report is not compensated for roll and pitch, see <a href="../axes/#mounting-offset-in-pitch-and-roll">Axes</a>. Roll, pitch and yaw are only output in the <a href="#dead-reckoning-report-wrp">dead reckoning report</a>.</p>
 <p>The report has the following format:
 <code>wrs,</code>*[vx],[vy],[vz],[valid],[fom],[covariance],[time_of_validity],[time_of_transmission],[time],[status]</p>
 <table>
@@ -6856,7 +6860,7 @@ Speed of sound and mounting rotation was changed from integer to float in serial
 </tr>
 <tr>
 <td>altitude</td>
-<td>Distance to the reflecting surface along Z axis (m)</td>
+<td>Distance to the reflecting surface along the Z axis of the DVL (m). Not compensated for roll and pitch, see <a href="../axes/#mounting-offset-in-pitch-and-roll">Axes</a>.</td>
 </tr>
 <tr>
 <td>valid</td>
@@ -6991,6 +6995,9 @@ Checksum is formatted as a hexadecimal number using 2 lower-case characters (ex:
 
 
 
+
+  
+  
 
 
 

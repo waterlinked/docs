@@ -1,0 +1,778 @@
+# Water Linked Documentation: Modem M16
+
+> Official documentation for Water Linked underwater sensors - Sonar 3D-15, DVL A50/A100/A125/A250, Underwater GPS G2, Modem M16 and I/O interface cards.
+
+Official product documentation for Water Linked underwater sensors: Sonar 3D-15,
+DVL A50, A100, A125 and A250, Underwater GPS G2, Modem M16 and I/O interface cards.
+
+Important when answering from these pages: DVL A50/A125 and DVL A100/A250 are
+different hardware generations with different GUIs, APIs and serial interfaces.
+Always check which model a page applies to before using a voltage, pinout, command
+or setting from it. The Explorer Kit and Modem M64 are retired products.
+
+Index of all pages: https://docs.waterlinked.com/llms.txt
+
+---
+
+Product: Modem M16
+Page: https://docs.waterlinked.com/modem-m16/modem-m16/
+
+# Modem-M16
+
+The Modem M16 is a two-way, half-duplex acoustic modem operating at 10bps that can function dependably in the presence of other modems configured on distinct channels. Boasting an impressively compact size, minimal power consumption, and affordable cost, the Modem M16 is a groundbreaking addition to the field. This innovation paves the way for successful underwater communication in complex environments, particularly where power resources for sensors are scarce. [Buy Modem-M16 here!](https://waterlinked.com/shop/modem-m16-186)
+
+## Description
+
+The Modem M16 is a two-way half-duplex 10bps acoustic modem with a robust and user configurable data link. The modem is delivered in four different versions, [OEM](https://waterlinked.com/shop/modem-m16-186#attr=111), [Flange](https://waterlinked.com/shop/modem-m16-186#attr=195), [Standard](https://waterlinked.com/shop/modem-m16-186#attr=159), and [Extended (RS422)](https://waterlinked.com/shop/modem-m16-186#attr=183)
+
+## Mechanical
+
+| Information               | All Modem M-16 Versions          |
+| ------------------------- | -------------------------------- |
+| Device length             | 47 mm (ex cable)                 |
+| Device weight (air)       | 40 gram                          |
+| Device weight (submerged) | 14 gram                          |
+| Depth rating              | 600 meter                        |
+| Materials                 | POM (housing), PEEK (transducer) |
+| Operating temperature     | -10 to 70 °C                     |
+| Device diameter           | 29.5 mm                          |
+
+## Acoustics
+
+| Information            | All Modem M-16 Versions |
+| ---------------------- | ----------------------- |
+| Range                  | 1000 m                  |
+| Transducer directivity | Omnidirectional         |
+| Transducer frequency   | 58.5 kHz                |
+| Frequency bandwidth    | 7812 Hz                 |
+| Bits per package       | 16                      |
+| Package duration       | 1.6 seconds             |
+| Max relative velocity  | 0.8 m/s                 |
+
+**Relative movement and Doppler shift**
+
+The two modems should not move faster than **0.8 m/s relative to each other**. Above this relative velocity, the Doppler shift of the acoustic signal becomes significant and packets start to fail. See [How fast can the modems move relative to each other?](https://docs.waterlinked.com/modem-m16/modem-m16-faq/#6-how-fast-can-the-modems-move-relative-to-each-other) for an explanation and practical advice.
+
+## Installation guide
+
+The [Modem M16 Installation Guide (PDF)](https://www.waterlinked.com/web/content/32131?unique=641b9a810dafb82231182cb096178d09b254f38b) shows the pinout and the wiring diagrams for the UART and RS422 versions. For the Flange and OEM versions it also lists what is included in the box, and gives the mechanical drawings and the assembly steps.
+
+---
+
+Product: Modem M16
+Page: https://docs.waterlinked.com/modem-m16/modem-m16-quickstart/
+
+# Quickstart Guide
+
+To start using the Modem-M16 you need
+
+- a connection between the Modem and your computer
+- a serial connection interface
+
+______________________________________________________________________
+
+To send and receive data between two Modem-M16's:
+
+- both modems has to be in water (or less than 5 cm apart in air)
+- both modems must be connected to a computer
+- both modems need to be configured to the same channel.
+- A sufficient power level must be used.
+
+For an overview of the modems setting see [Modem M16 Settings interface](https://docs.waterlinked.com/modem-m16/modem-m16-integration/#settings-interface) For implemetation of the modems settings see [Modem M16 Protocol](https://docs.waterlinked.com/modem-m16/modem-m16-protocol/index.md)
+
+______________________________________________________________________
+
+By default the Modem M16 is delivered with the following settings:
+
+- **Operational Mode:** Transparent serial mode
+- **Communication Channel:** 1
+- **Power level/Range Mode:** 4
+
+______________________________________________________________________
+
+## How to connect to the Modem-M16
+
+For wiring details see: [Modem-M16 Wiring](https://docs.waterlinked.com/modem-m16/modem-m16-wiring/index.md) and the [Modem M16 Installation Guide (PDF)](https://www.waterlinked.com/web/content/32131?unique=641b9a810dafb82231182cb096178d09b254f38b).
+
+### Connect using UART:
+
+- Connect VIN to a 3.3V power source, and ground to ground/VOUT. The power source must deliver enough current when the modem transmits. Do not use the VCC pin of a USB-to-UART adapter, see [Troubleshooting](https://docs.waterlinked.com/modem-m16/modem-m16-troubleshooting/index.md).
+- Connect to your computer for instance using a UART to USB cable.
+
+### Connect using RS422:
+
+- Connect VIN to a 12V (10-30V) power supply, and ground to ground/VOUT.
+- Connect to your computer using an RS422 to USB serial converter.
+
+### Open up a user interface to interact with the modem
+
+Open up a serial interface on your computer. This is typically Minicom on Linux and Putty on Windows.
+
+It is also possible to use the designated GUI that can be installed on your computer. An installation guide is available here: [Basic GUI for easy implementation](https://docs.waterlinked.com/modem-m16/modem-m16-gui/index.md)
+
+______________________________________________________________________
+
+## Configure the Modem-M16
+
+When you are connected to a modem and have an open user interface, you will be able to read and write to configure the modem. The most basic configurations you need to know about are:
+
+**Operational mode** There are two operational modes:
+
+- Transparent mode, that only processes and transmits two bytes of data
+- Diagnostic mode, that processes and transmits two bytes of data, and sends a detailed status report of the modem.
+
+**Changing channel** For two modems to be able to communicate, they need to be configured on the same channel.
+
+**Range mode** The modem have four different range modes or power levels, numbered 1 to 4, where 1 have the shortest range and 4 have the longest range. Shorter range uses less power during operation.
+
+More information about the serial protocol and possible configurations of the M16, can be found here: [M16-serial-protocol](https://docs.waterlinked.com/modem-m16/modem-m16-protocol/index.md)
+
+______________________________________________________________________
+
+## Start communicating between two modems
+
+To be able to see what you send and receive on the modems you will have to open up one interface for each modem. Adjust the com/tty ports as necessary.
+
+Begin sending data using either the GUI or the serial protocol; the modems will relay up to 2 bytes each ~1.6 seconds.
+
+**Note**
+
+To do configuration changes using the protocol, the letters needs to be sent with almost exactly 1 second between each letter. In any other circumstances the letters will be interpreted as a packege to be transmitted.
+
+______________________________________________________________________
+
+## Make your own interface that suits your needs
+
+Use the serial protocol [M16-serial-protocol](https://docs.waterlinked.com/modem-m16/modem-m16-protocol/index.md), and the Example Python Report Parser (described under Protocol) to create your own application that suites your needs.
+
+______________________________________________________________________
+
+---
+
+Product: Modem M16
+Page: https://docs.waterlinked.com/modem-m16/modem-m16-wiring/
+
+# Wiring interface
+
+The tables below shows the pinning of the Modem-M16 interface. Depending on which type is used, the wires may have different colors.
+
+The [Modem M16 Installation Guide (PDF)](https://www.waterlinked.com/web/content/32131?unique=641b9a810dafb82231182cb096178d09b254f38b) has the same pinout and wiring diagrams, and the mechanical drawings for the Flange and OEM versions.
+
+| Interface             | Colour (OEM)       | Colour (Standard)  | Colour (Extended)  |
+| --------------------- | ------------------ | ------------------ | ------------------ |
+| VIN                   | Orange (3V - 4.2V) | Orange (3V - 4.2V) | Orange (10V - 30V) |
+| GND                   | Orange-White       | Orange-White       | Orange-White       |
+| UART RX               | Blue               | Blue               | NA                 |
+| UART TX               | Blue-White         | Blue-White         | NA                 |
+| Shutdown (Active Low) | Green              | Green              | NA                 |
+| RS422 RX+             | NA                 | NA                 | Blue               |
+| RS422 RX-             | NA                 | NA                 | Blue-White         |
+| RS422 TX+             | NA                 | NA                 | Green              |
+| RS422 TX-             | NA                 | NA                 | Green-White        |
+
+## Power consumption
+
+| Interface                    | Input voltage | Transmit (Tx) | Receive (Rx) |
+| ---------------------------- | ------------- | ------------- | ------------ |
+| UART (OEM, Standard, Flange) | 3.0–4.2 V DC  | < 1.1 W       | < 250 mW     |
+| RS422 (Extended)             | 10–30 V DC    | < 2.0 W       | < 400 mW     |
+
+Transmit power depends on the selected power level, see [Power Levels](https://docs.waterlinked.com/modem-m16/modem-m16-integration/#power-levels).
+
+**Use a clean power supply**
+
+Power the modem from a clean power supply. Electrical noise from a noisy power supply or DC-DC converter can reduce the performance of the modem. The equipment the modem is connected to should have a clean power supply too.
+
+**Note**
+
+Shutdown line can be used to control the ON/OFF state of the Modem. If Shutdown is left floating, the Modem is ON. If Shutdown is short to GND, the modem is OFF. Shutdown line can be controlled by an external open-drain, open-collector or relay device. DO NOT apply voltage to Shutdown line.
+
+The boot up time when powered on or toggling the shutdown line is approximately 12 ms.
+
+## Wiring OEM/Standard
+
+*Image: Standard*
+
+## Wiring Extended (RS422)
+
+*Image: Extended*
+
+---
+
+Product: Modem M16
+Page: https://docs.waterlinked.com/modem-m16/modem-m16-gui/
+
+## Basic GUI for easy implementation
+
+For simple operation and tests there is a GUI available for download at: [github for examples with Modem M16](https://github.com/waterlinked/Modem-M16-Driver) When you follow the link, in the right menu, under Releases, press "Release 2025.06.12-1045
+
+This executable provides a user-friendly interface to test and verify modem functionality. It demonstrates key features and allows for quick setup and communication testing between modems. Additionally it is a good starting point to get to know the functionality of the modem without Python. The app is a tkinter app that communicates with the modem through m16_driver.py.
+
+### GUI installation for windows:
+
+- Under "Assets", download gui.exe
+- If window complains about the security you need to press "more info" and "allow"
+- A powershell window will open up - just wait
+- The GUI opens up and is ready for use
+
+The default port is set to COM3, the user may need to change this to the appropriate port.
+
+______________________________________________________________________
+
+### GUI installation for linux:
+
+Follow the installation guide provided in README at [github for examples with Modem M16](https://github.com/waterlinked/Modem-M16-Driver)
+
+______________________________________________________________________
+
+## GUI layout example:
+
+______________________________________________________________________
+
+---
+
+Product: Modem M16
+Page: https://docs.waterlinked.com/modem-m16/modem-m16-integration/
+
+# Integration
+
+This document describes an overview of how the underwater modem can be operated. The modem can be controlled using a 3.3V UART or RS422 connection. It is offering two primary operational modes (transparent mode and diagnostic mode), four different power levels, user-selectable communication channels, and a possibility to set the modem in parrot mode for testing.
+
+For details of the protocol used to implement the settings, see [Modem-M16-Protocol](https://docs.waterlinked.com/modem-m16/modem-m16-protocol/index.md)
+
+For the electrical and mechanical integration, see [Wiring interface](https://docs.waterlinked.com/modem-m16/modem-m16-wiring/index.md) and the [Modem M16 Installation Guide (PDF)](https://www.waterlinked.com/web/content/32131?unique=641b9a810dafb82231182cb096178d09b254f38b). The guide has the pinout, the wiring diagrams for the UART and RS422 versions, and the mechanical drawings and assembly steps for the Flange and OEM versions. Make sure the modem gets enough power, see [Troubleshooting](https://docs.waterlinked.com/modem-m16/modem-m16-troubleshooting/index.md).
+
+______________________________________________________________________
+
+## Interface overview
+
+The standard Modem-M16 has a **3.3V TTL UART** interface and the extended version has a **RS422** interface. Both with the following configuration:
+
+| Settings         | Value |
+| ---------------- | ----- |
+| Baud rate        | 9600  |
+| Data parity stop | 8N1   |
+| Flow control     | None  |
+
+Through this serial link, you can:
+
+- Set operational modes
+- Change communication channels
+- Request diagnostic reports
+- Adjust power levels for transmission range/power consumption
+- Set modem in parrot mode for testing
+
+______________________________________________________________________
+
+## Settings Interface
+
+You can configure the modem by issuing commands over the serial link. Five user-configurable parameters are available:
+
+1. **Communication Channel**
+1. **Operation Mode**
+1. **Power Level**
+1. **Report Request**
+1. **Parrot mode**
+
+Each configuration command requires sending specific characters with a 1-second pause between them, followed by a character that selects the new value. For details on how to send the commands, see the configuration protocol:[Modem-M16-Protocol](https://docs.waterlinked.com/modem-m16/modem-m16-protocol/index.md)
+
+______________________________________________________________________
+
+### Communication Channel
+
+The modem can operate on **12 channels** (1 to 12). This allows for several modems to be used at the same time. Two modems must share the same channel to communicate. There are two ways to implement communication between several modems. You can have several sending modems that transmit on different channels, and one receiving modem that switch between the channels to listen for messages, or you can have several sending and receiving modems, where every two modems are sending and listening to each other on the same channel.
+
+### Operational Modes
+
+The modem supports two main operational modes:
+
+**Transparent Serial Mode**
+
+- Processes and transmits only **2 bytes** of data per packet.
+- Each transmission takes ~1.6 seconds (acoustic wave duration).
+- Data beyond the first 2 bytes in a transmission is discarded.
+
+**Diagnostic Mode**
+
+- Sends detailed status reports, the same report that can be retrieved with the "request report" command, including:
+  - Transport Block (TB)
+  - Bit Error Rate (BER)
+  - Signal & Noise Power
+  - LDPC/CRC Validity
+  - Firmware Revision
+  - Time Since Power-Up
+  - FPGA Chip ID, Hardware Revision
+  - Communication Channel
+  - TX-Complete Status
+  - Power Level Setting
+- Still limited to **2 bytes** of payload per transmission (discarding any additional data).
+- Reports are triggered automatically when:
+  1. A new packet is received (TB Valid bit is set)
+  1. A transmission completes (TX Complete bit is set)
+  1. 4 seconds have elapsed since the last report
+
+**Note**
+
+You can also request a **diagnostic report** while in transparent mode. See the [Request Report Command](#request-report) section.
+
+______________________________________________________________________
+
+### Power Levels
+
+The modem has four power levels where 1 is the weakest and 4 is the strongest level. If you need to save power and do not require the signal to travel a long distance, you might want to choose a lower power level. By default the modem is set to maximal power and range. Up to 1000m.
+
+| **Power Level** | **Avg. TX Power (mW)** | **Typical Max Range (m)** |
+| --------------- | ---------------------- | ------------------------- |
+| 1               | 390                    | 300                       |
+| 2               | 555                    | 600                       |
+| 3               | 790                    | 900                       |
+| 4 (Default)     | 1105                   | 1000                      |
+
+**Note**
+
+Maximum range is highly dependent on environmental factors, including noise levels and line-of-sight conditions between modems.
+
+______________________________________________________________________
+
+### Request Report
+
+The diagnostic report provided by this command is the same as the report retrieved every fourth second in diagnostic mode.
+
+In **both** diagnostic and transparent modes, you can request a report at any time.
+
+When a command is sent the modem will immediately generate a diagnostic report.
+
+For details of the structure of the diagnostic report and how it can be decoded see [Diagnostic report](https://docs.waterlinked.com/modem-m16/modem-m16-diagnostic-report/index.md)
+
+______________________________________________________________________
+
+### Parrot mode
+
+A modem can be set to parrot mode, which might be useful for tests. When a modem is in parrot mode it always immediately returns the acoustic message it receives. This can typically be used in range tests with one modem set to parrot mode and one modem sending an acoustic message and wait for it to be returned.
+
+**Note**
+
+Do not forget to reset parrot mode after use.
+
+______________________________________________________________________
+
+## Ensuring Successful Transmission & Optimization
+
+### Diagnostic Mode
+
+A report is sent immediately after each transmission.\
+Monitor the **TX_COMPLETE** bit in the report to know when the modem is ready for the next 2-byte packet. This approach maximizes overall throughput.
+
+### Transparent Serial Mode
+
+Send 2 bytes, then wait at least **1.6 seconds** (the transmission duration) before sending the next 2 bytes to avoid data loss.
+
+______________________________________________________________________
+
+## Power-Up and Initialization
+
+When powering on the modem or releasing the shutdown line from ground, it takes approximately **12 ms** for the modem to boot up and be ready to receive serial commands or data. Attempting to communicate with the modem during this 12 ms window may result in lost data.
+
+______________________________________________________________________
+
+## Flash Memory Considerations
+
+Changing the **modem mode**, **channel**, or **power level** initiates a **flash write operation**, which takes about **1 second**. During this time:
+
+- The modem will **not respond** to commands.
+- **Do not power off** the modem to avoid corrupting settings.
+
+Once the flash write completes, the modem resumes normal operation with the updated configuration.
+
+## Firmware Release Notes
+
+Below is a summary of the new features introduced in every firmware release:
+
+| **FW release (ASCII/HEX)** | **Description**                                                                |
+| -------------------------- | ------------------------------------------------------------------------------ |
+| **o/6f**                   | Initial firmware release                                                       |
+| **V/56**                   | Added power-level configuration for extended battery runtime and reduced range |
+
+______________________________________________________________________
+
+---
+
+Product: Modem M16
+Page: https://docs.waterlinked.com/modem-m16/modem-m16-protocol/
+
+## Modem-M16 Protocol
+
+You can configure the modem by issuing commands over the serial link. Five user-configurable parameters are available:
+
+1. **Communication Channel**
+1. **Operation Mode**
+1. **Report Request**
+1. **Power Level**
+1. **Parrot mode**
+
+Each configuration command requires sending specific characters with a 1-second pause between them, followed by a character that selects the new value. Refer to the relevant section below.
+
+**Note**
+
+The timing of the commands need to be separated by exactly 1 second, if not it will interpret the input as a package to be sent. Doing this by hand is almost impossible, so it is advised to make a programmed user interface, or use the provided GUI (see [WL GUI](https://docs.waterlinked.com/modem-m16/modem-m16-gui/index.md)).
+
+______________________________________________________________________
+
+### Communication Channel Command
+
+The modem can operate on **12 channels** (1 to 12). Two modems must share the same channel to communicate.
+
+**Procedure:**
+
+1. Send `"c"` (0x63).
+1. Wait **1 second**.
+1. Send another `"c"` (0x63).
+1. Within **2 seconds**, send **one character** (`"1"`–`"c"`) to set the desired channel.
+
+| **Channel** | **Character** | **HEX-Value** |
+| ----------- | ------------- | ------------- |
+| 1           | "1"           | 0x31          |
+| 2           | "2"           | 0x32          |
+| 3           | "3"           | 0x33          |
+| 4           | "4"           | 0x34          |
+| 5           | "5"           | 0x35          |
+| 6           | "6"           | 0x36          |
+| 7           | "7"           | 0x37          |
+| 8           | "8"           | 0x38          |
+| 9           | "9"           | 0x39          |
+| 10          | "a"           | 0x61          |
+| 11          | "b"           | 0x62          |
+| 12          | "c"           | 0x63          |
+
+**Example (Channel 11):**
+
+1. Send `"c"`
+1. Wait 1 second
+1. Send `"c"` again
+1. Within 2 seconds, send `"b"` (0x62)
+
+______________________________________________________________________
+
+### Setting Operational Mode
+
+To toggle between **diagnostic mode** and **transparent serial mode**:
+
+1. Send `"m"` (0x6D).
+1. Wait **1 second**.
+1. Send `"m"` again.
+
+The modem will switch modes (e.g., if you were in transparent mode, it will switch to diagnostic).
+
+______________________________________________________________________
+
+### Setting Power Level
+
+To adjust the modem’s power level (1–4):
+
+1. Send `"l"` (0x6C).
+1. Wait **1 second**.
+1. Send `"l"` again.
+1. Within 2 seconds, send one character (`"1"`, `"2"`, `"3"`, or `"4"`).
+
+| **Power Level** | **Character** | **HEX-Value** | **Avg. TX Power (mW)** | **Typical Max Range (m)** |
+| --------------- | ------------- | ------------- | ---------------------- | ------------------------- |
+| 1               | "1"           | 0x31          | 390                    | 300                       |
+| 2               | "2"           | 0x32          | 555                    | 600                       |
+| 3               | "3"           | 0x33          | 790                    | 900                       |
+| 4 (Default)     | "4"           | 0x34          | 1105                   | 1000                      |
+
+**Note**
+
+Maximum range is highly dependent on environmental factors, including noise levels and line-of-sight conditions between modems.
+
+**Example (Set Power Level 3):**
+
+1. Send `"l"` (0x6C).
+1. Wait 1 second.
+1. Send `"l"` (0x6C) again.
+1. Within 2 seconds, send `"3"` (0x33).
+
+______________________________________________________________________
+
+### Request Report Command
+
+In **both** diagnostic and transparent modes, you can request a report at any time:
+
+1. Send `"r"` (0x72).
+1. Wait **1 second**.
+1. Send `"r"` (0x72) again.
+
+The modem will immediately generate a diagnostic report.
+
+### Set parrot mode
+
+In parrot mode the modem immediately return the message it just got. This feature can be useful mainly for testing of the modem.
+
+To set parrot mode:
+
+1. Send `"P"` (0x70).
+1. Wait **1 second**.
+1. Send `"P"` (0x70) again.
+
+To reset parrot mode:
+
+1. Send `"p"` (0x50).
+1. Wait **1 second**.
+1. Send `"p"` (0x50) again.
+
+______________________________________________________________________
+
+---
+
+Product: Modem M16
+Page: https://docs.waterlinked.com/modem-m16/modem-m16-diagnostic-report/
+
+# Diagnostic report
+
+This document describes the structure of the diagnostic report and how to decode it.
+
+## Packet Structure of the Diagnostic Report
+
+When in diagnostic mode (or upon a report request in transparent mode), the modem sends an **18-byte** report. The byte layout is:
+
+| **Byte (bit)** | **Field**              | **Description**                                          |
+| -------------- | ---------------------- | -------------------------------------------------------- |
+| 0 (0:7)        | `START_OF_FRAME (SOF)` | “$” (0x24)                                               |
+| 1:2 (0:15)     | `TB`                   | Transport block containing 2 bytes of received data.     |
+| 3 (0:7)        | `BER`                  | Bit error rate                                           |
+| 4 (0:7)        | `SIGNAL_POWER`         | Relative signal power (0–255)                            |
+| 5 (0:7)        | `NOISE_POWER`          | Relative noise power (0–255)                             |
+| 6:7 (0:15)     | `PACKET_VALID`         | Indicates packet integrity: LDPC decode + CRC successful |
+| 8 (0:7)        | `PACKET_INVALID`       | CRC check failed                                         |
+| 9 (0:7)        | `GIT_REV`              | Firmware revision (Git commit hash, 8-bit)               |
+| 10:12 (0:23)   | `TIME_FROM_BOOT`       | Time since power-up in 10 ms increments                  |
+| 13:14 (0:15)   | `CHIP_ID`              | FPGA chip ID                                             |
+| 15 (0:1)       | `HW_REV`               | Hardware revision (2 bits)                               |
+| 15 (2:5)       | `CHANNEL`              | Active communication channel (1–12)                      |
+| 15 (6)         | `TB_VALID`             | Transport block valid bit; indicates new TB data         |
+| 15 (7)         | `TX_COMPLETE`          | Indicates that a transmission has finished               |
+| 16 (0)         | `DIAGNOSTIC_MODE`      | 1 if in diagnostic mode; 0 otherwise                     |
+| 16 (1)         | `RESERVED`             | Reserved bit                                             |
+| 16 (2:3)       | `POWER_LEVEL`          | Current power level (0 = L4, 1 = L3, 2 = L2, 3 = L1)     |
+| 16 (4:7)       | `RESERVED`             | Reserved bits                                            |
+| 17 (0:7)       | `END_OF_FRAME (EOF)`   | New line (“\\n”)                                         |
+
+**Warning**
+
+**Signal Power & Noise Power**
+
+- Both range from 0 to 255.
+- When the modem is idle (not transmitting or receiving), **Signal Power** reflects the background noise floor, which should match **Noise Power**.
+- **During** packet decoding, `SIGNAL_POWER` should be **greater** than `NOISE_POWER` for a successful decode.
+
+**Practical Tip**
+
+- Record the Noise Power while idle as your baseline (noise floor).
+- Compare that with Signal Power during active communication.
+- The bigger the gap, the better the link quality. (Could be closer to each other)
+
+______________________________________________________________________
+
+## Example Python Report Parser
+
+```python
+def decode_packet(packet: bytes) -> Optional[Dict[str, Any]]:
+    """
+    Decode a packet received from the modem.
+
+    Parameters
+    ----------
+    packet : bytes
+        The raw packet (18 bytes) starting with '$' (0x24) and ending with '\n' (0x0A).
+
+    Returns
+    -------
+    Optional[Dict[str, Any]]
+        A dictionary with decoded values if valid, or None otherwise.
+    """
+    if len(packet) != 18 or packet[0] != ord('$') or packet[-1] != ord('\n'):
+        return None
+
+    # The 16 bytes after the '$' and before the '\n'
+    data = packet[1:17]
+    decoded = struct.unpack("<HBBBHBBBBBHBB", data)
+
+    decoded_dict = {
+        "TR_BLOCK": decoded[0],
+        "BER": decoded[1],
+        "SIGNAL_POWER": decoded[2],
+        "NOISE_POWER": decoded[3],
+        "PACKET_VALID": decoded[4],
+        "PACKET_INVALID": decoded[5],
+        "GIT_REV": decoded[6].to_bytes(1, "little"),
+        "TIME": (decoded[9] << 16) | (decoded[8] << 8) | decoded[7],
+        "CHIP_ID": decoded[10],
+        "HW_REV": decoded[11] & 0b00000011,
+        "CHANNEL": (decoded[11] & 0b00111100) >> 2,
+        "TB_VALID": (decoded[11] & 0b01000000) >> 6,
+        "TX_COMPLETE": (decoded[11] & 0b10000000) >> 7,
+        "DIAGNOSTIC_MODE": decoded[12] & 0b00000001,
+        "LEVEL": (decoded[12] & 0b00001100) >> 2,
+    }
+
+    return decoded_dict
+```
+
+---
+
+Product: Modem M16
+Page: https://docs.waterlinked.com/modem-m16/modem-m16-troubleshooting/
+
+# Troubleshooting: no response from the modem
+
+Use this guide if the Modem M16 does not answer on the serial port, for example if you get no report, no reply to configuration commands, or nothing is received.
+
+The most common cause is that the modem does not get enough power. A modem can answer when it is connected one way, and stop answering when it is moved to another board or adapter. This is often because the new board cannot deliver enough current.
+
+Work through the steps in order. Each step removes one possible cause.
+
+## 1. Power the modem from its own supply
+
+Do not power the modem from the VCC or 3.3 V pin of a USB-to-UART adapter, a development board or a single-board computer. These pins are often not made for the current the modem needs when it transmits, and the voltage can drop or be at the wrong level.
+
+Power the modem from a separate lab power supply or battery that can deliver the power below:
+
+| Version                      | VIN (orange ) | Transmit (Tx) | Receive (Rx) | Recommended test supply          |
+| ---------------------------- | ------------- | ------------- | ------------ | -------------------------------- |
+| UART (OEM, Standard, Flange) | 3.0–4.2 V DC  | < 1.1 W       | < 250 mW     | 3.3 V, at least 0.5 A            |
+| RS422 (Extended)             | 10–30 V DC    | < 2.0 W       | < 400 mW     | 12 V, able to deliver over 2.0 W |
+
+Source: the [Modem M16 product page](https://www.waterlinked.com/shop/modem-m16-186). At 3.3 V, 1.1 W is about 330 mA.
+
+**Warning**
+
+Do not connect 5 V to VIN on a UART version. 3.0–4.2 V is the allowed range.
+
+If you use a lab power supply with a current limit, set the limit high enough. A current limit that is too low makes the voltage drop when the modem transmits.
+
+The power supply should also be clean. Electrical noise from a noisy power supply or DC-DC converter can reduce the performance of the modem. This also applies to the power supply of the equipment the modem is connected to.
+
+## 2. Use a suitable converter for the data lines
+
+Connect the modem to your computer with a converter that matches the interface:
+
+- **UART versions:** a USB-to-UART converter with **3.3 V logic level**. If the converter has a 3.3 V / 5 V jumper, set it to 3.3 V. The UART is 3.3 V TTL, see [Interface overview](https://docs.waterlinked.com/modem-m16/modem-m16-integration/index.md).
+- **RS422 version (Extended):** a USB-to-RS422 converter.
+
+Connect only the data lines and GND from the converter:
+
+| Modem M16 wire (UART) | Connect to                                              |
+| --------------------- | ------------------------------------------------------- |
+| VIN, orange           | + of the separate supply                                |
+| GND, orange-white     | GND of the separate supply **and** GND of the converter |
+| UART RX, blue         | TX of the converter                                     |
+| UART TX, blue-white   | RX of the converter                                     |
+| Shutdown, green       | Leave floating (not connected)                          |
+
+The GND of the supply and the GND of the converter must be connected together. Without a common GND the data lines do not work.
+
+For the RS422 wire colours, see [Wiring interface](https://docs.waterlinked.com/modem-m16/modem-m16-wiring/index.md). The [Modem M16 Installation Guide (PDF)](https://www.waterlinked.com/web/content/32131?unique=641b9a810dafb82231182cb096178d09b254f38b) has wiring diagrams for both the UART and the RS422 versions.
+
+**Note**
+
+Leave the Shutdown line (green ) floating. If it is connected to GND, the modem is off. Do not apply a voltage to it.
+
+## 3. Test with the Water Linked M16 driver
+
+Before you test with your own software, test with our [Modem-M16-Driver](https://github.com/waterlinked/Modem-M16-Driver) on GitHub. It is known to work, so it tells you if the problem is in the hardware setup or in your own code.
+
+- **Windows:** download `gui.exe` from the [latest release](https://github.com/waterlinked/Modem-M16-Driver/releases), see [GUI](https://docs.waterlinked.com/modem-m16/modem-m16-gui/index.md). Select the COM port of the converter and connect.
+- **Linux or Python:** follow the installation steps in the [README of the Modem-M16-Driver repository](https://github.com/waterlinked/Modem-M16-Driver#installation), and run `sending_examples.py`. Enter the serial port when asked (for example `/dev/ttyUSB0`).
+
+Then request a report. The GUI has a button for this. In `sending_examples.py` the report is requested first and printed.
+
+- **You get a report:** the modem, the power and the wiring work. If your own software still gets no answer, compare it with the driver. A common mistake is the timing: configuration commands, such as the report request, must be sent with almost exactly 1 second between the two characters, see [Protocol](https://docs.waterlinked.com/modem-m16/modem-m16-protocol/index.md).
+- **You get no report:** go back to step 1 and 2. Measure the voltage on VIN while you request the report. It must stay within the range in the table above.
+
+## 4. Test communication between two modems
+
+When both modems give a report, test that they can talk to each other:
+
+- Put both modems in water, for example in the same bucket.
+- Set both modems to the same channel.
+- Send two bytes from one modem and check that the other modem receives them.
+
+See [Quickstart](https://docs.waterlinked.com/modem-m16/modem-m16-quickstart/index.md) for the default settings.
+
+## 5. Contact support
+
+If the modem still does not answer, submit a [support ticket](https://waterlinked.com/support) with:
+
+- The serial number and version of the modem (UART or RS422).
+- How the modem is powered: the supply or battery, its voltage and how much current it can deliver.
+- The voltage you measured on VIN while you requested a report.
+- The converter or board you use for the data lines, and its logic level.
+- A photo or drawing of the wiring.
+- What the M16 driver showed (a screenshot of the GUI or the output of `sending_examples.py`).
+
+---
+
+Product: Modem M16
+Page: https://docs.waterlinked.com/modem-m16/modem-m16-faq/
+
+# Modem M16 FAQ
+
+Below are some frequently asked questions about the Modem M16. Click on a question in the table of contents to the right or simply scroll down to read the FAQs.
+
+______________________________________________________________________
+
+## 1. Can the M16 modem measure the range/distance between two modems?
+
+No. The modems are unsynchronized and the M16 is not designed for time-of-flight ranging. Range estimates based on its timing will have large errors, for two reasons:
+
+- **Transmit side:** The exact time of the acoustic transmission is not available on the interface. The TX_COMPLETE flag is raised within approximately 25 ms after the acoustic transmission, but the exact delay varies.
+- **Receive side:** The modem decodes packets continuously and does not use a sync word. The   point where a packet is registered as received is therefore not fixed   relative to the acoustic arrival, and can vary by up to roughly half the   duration of the acoustic transmission.
+
+In water, these timing uncertainties correspond to path errors from tens of metres up to several hundred metres, which makes time-of-flight ranging impractical.
+
+However, the [Signal to noise ratio (SNR)](https://docs.waterlinked.com/modem-m16/modem-m16-diagnostic-report/index.md) can give a rough indication of whether the other modem is near or far: a higher SNR generally means the modems are closer to each other.
+
+______________________________________________________________________
+
+## 2. Do the modem retransmit data packets?
+
+Yes, If the modem is set to parrot mode (see [Parrot Mode](https://docs.waterlinked.com/modem-m16/modem-m16-integration/#parrot-mode)), it will retransmit all packets it has received.
+
+______________________________________________________________________
+
+## 3. Does the modem need line of sight to communicate between them?
+
+Yes, they do.
+
+## 4. Can the modem be mounted below a shell on an ROV?
+
+No, the transducer part of the modem must be in the water to be able to send and receive signals.
+
+## 5. How should the modem be mounted to achiecve the best possible signal strength
+
+The signal strength from the Modem-M16 is donut-shaped around the transducer.
+
+Below is a simple scetch that illustrates the signal strength in all directions. For shorter distances the mounting is not relevant, as the signal is transmitted in all directions and also reflected at the surface, seabed or other constructions in the water. On long distances or to achieve optimal behaviour, the mounting position might slightly impact the signal range of the modem. *Image: Signal strength scetch*
+
+## 6. How fast can the modems move relative to each other?
+
+The two modems should not move faster than **0.8 m/s relative to each other**. See [Acoustics](https://docs.waterlinked.com/modem-m16/modem-m16/#acoustics).
+
+The limit comes from the Doppler effect. When two modems move towards or away from each other, the received signal shifts slightly in frequency. The M16 gets its long range on very little power by using a narrow frequency band and long packets, so it can only correct for a small shift. Up to about 0.8 m/s that works fine. Above that, packets start to fail and are dropped.
+
+Two things help in practice:
+
+- Only the speed directly towards or away from the other modem counts. Moving sideways around it has almost no effect.
+- It is the relative speed between the two modems that matters, not speed over ground. Two vehicles traveling together at the same speed are not affected.
+
+Situations like a winch lowering a modem quickly, or a boat moving up and down in waves, can be enough to go over the limit on their own. If you need to communicate while under way, slow down or hold position for the duration of the transmission, which is 1.6 seconds per packet.
+
+______________________________________________________________________
+
+## 7. The modem does not answer. What should I check?
+
+The most common cause is that the modem does not get enough power. A USB-to-UART adapter or a development board often cannot deliver the current the modem needs when it transmits, even if the modem answers when it is connected another way.
+
+Power the modem from its own supply or battery. For the UART versions, use 3.0–4.2 V (3.3 V is typical) that can deliver at least 0.5 A. For the RS422 version, use 10–30 V. Connect only TX, RX and GND from the adapter, and use a 3.3 V logic level for UART.
+
+Then test with the [Water Linked M16 driver](https://github.com/waterlinked/Modem-M16-Driver) and request a report. See [Troubleshooting](https://docs.waterlinked.com/modem-m16/modem-m16-troubleshooting/index.md) for the full step-by-step guide.

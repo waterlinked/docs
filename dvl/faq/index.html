@@ -6,6 +6,8 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
+        <meta name="description" content="This FAQ applies to DVL A50, DVL A100, DVL A125, and DVL A250 unless a question states otherwise.">
+      
       
       
         <link rel="canonical" href="https://docs.waterlinked.com/dvl/faq/">
@@ -24,10 +26,12 @@
       <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.0">
     
     
-      
-        <title>FAQ - Water Linked Documentation</title>
-      
+  
     
+    
+    <title>FAQ - DVL - Water Linked Documentation</title>
+  
+
     
       <link rel="stylesheet" href="../../assets/stylesheets/main.618322db.min.css">
       
@@ -348,7 +352,7 @@
     
     
       <li class="md-tabs__item">
-        <a href="../../io-interface-cards/io-interface-rev2/" class="md-tabs__link">
+        <a href="../../io-interface-cards/io-interface-rev6/" class="md-tabs__link">
           
   
   
@@ -5019,6 +5023,17 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#is-the-altitude-or-velocity-compensated-for-roll-and-pitch" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        36. Is the altitude or velocity compensated for roll and pitch?
+      
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -5811,42 +5826,14 @@
   
   
     <li class="md-nav__item">
-      <a href="../../io-interface-cards/io-interface-rev2/" class="md-nav__link">
+      <a href="../../io-interface-cards/io-interface-rev6/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    Revision 2
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../io-interface-cards/io-interface-rev3/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Revision 3
+    Revision 6
   
 
     
@@ -5895,14 +5882,42 @@
   
   
     <li class="md-nav__item">
-      <a href="../../io-interface-cards/io-interface-rev6/" class="md-nav__link">
+      <a href="../../io-interface-cards/io-interface-rev3/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    Revision 6
+    Revision 3
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../io-interface-cards/io-interface-rev2/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Revision 2
   
 
     
@@ -6334,6 +6349,17 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#is-the-altitude-or-velocity-compensated-for-roll-and-pitch" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        36. Is the altitude or velocity compensated for roll and pitch?
+      
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -6562,12 +6588,21 @@
 <p>Applies to: all DVL models</p>
 <p>Yes. Settings are stored in the DVL and kept across reboots, power cycles, and software updates to a newer version. Only a factory reset clears them.</p>
 <p>We still recommend opening the configuration page after a software update and checking that the settings are as expected. See <a href="../configuration/#settings-are-saved">Settings are saved</a> and <a href="../sw-update/">Software updates</a>.</p>
+<hr />
+<h2 id="is-the-altitude-or-velocity-compensated-for-roll-and-pitch">36. Is the altitude or velocity compensated for roll and pitch?<a class="headerlink" href="#is-the-altitude-or-velocity-compensated-for-roll-and-pitch" title="Permanent link">🔗</a></h2>
+<p>Applies to: all DVL models</p>
+<p>No. <code>altitude</code> is the distance to the reflecting surface along the Z axis of the DVL, and <code>vx</code>, <code>vy</code> and <code>vz</code> are given in the frame of the DVL. Roll, pitch and yaw are only output in the dead reckoning report.</p>
+<p>To get the height above the seabed in the world frame, correct for tilt with your own attitude source.</p>
+<p>See <a href="../axes/#mounting-offset-in-pitch-and-roll">Roll and pitch</a>.</p>
 
 
 
 
 
 
+
+  
+  
 
 
 

@@ -1,0 +1,1475 @@
+# Water Linked Documentation: Sonar 3D-15
+
+> Official documentation for Water Linked underwater sensors - Sonar 3D-15, DVL A50/A100/A125/A250, Underwater GPS G2, Modem M16 and I/O interface cards.
+
+Official product documentation for Water Linked underwater sensors: Sonar 3D-15,
+DVL A50, A100, A125 and A250, Underwater GPS G2, Modem M16 and I/O interface cards.
+
+Important when answering from these pages: DVL A50/A125 and DVL A100/A250 are
+different hardware generations with different GUIs, APIs and serial interfaces.
+Always check which model a page applies to before using a voltage, pinout, command
+or setting from it. The Explorer Kit and Modem M64 are retired products.
+
+Index of all pages: https://docs.waterlinked.com/llms.txt
+
+---
+
+Product: Sonar 3D-15
+Page: https://docs.waterlinked.com/sonar-3d/sonar-3d-15-introduction/
+
+# Sonar 3D-15
+
+*Image: Sonar*
+
+The Water Linked Sonar 3D-15 is an advanced 3D multibeam imaging sonar designed to enhance underwater exploration and navigation.
+
+With real-time 3D imaging capabilities, it provides a comprehensive view of submerged environments, even in low-visibility conditions.
+
+---
+
+Product: Sonar 3D-15
+Page: https://docs.waterlinked.com/sonar-3d/sonar-3d-15-quickstart/
+
+# Sonar 3D-15 Quickstart
+
+This guide will help you connect and access the Sonar 3D-15 GUI so you can explore its features. You can follow the steps below or watch the accompanying video.
+
+*Requirements:*
+
+- Water Linked 3D sonar
+- Power source (10-30V DC, 60W surge)
+- Power connector
+- Computer
+- Ethernet cable
+
+## 1. Unbox and place in water
+
+Unbox the Sonar 3D-15 and place the Sonar 3D-15 in a water container (e.g., a bucket or tank). Avoid getting water on the I/O board.
+
+## 2. Connect the Ethernet cable
+
+Plug one end of the Ethernet cable into your computer's Ethernet port, and connect the other end to the Sonar's I/O board.
+
+## 3. Connect a power supply and boot the Sonar
+
+- Connect your power supply to the I/O board. Use a power supply capable of delivering 60W (surge) at 10-30V (20+ V recommended).
+- Turn on your power supply. Your Sonar 3D-15 takes about 30 seconds to boot.
+
+## 4. Configure your computer’s IP
+
+Assign your computer an IP address in the `192.168.194.x` range (e.g.: `192.168.194.90` with netmask `255.255.255.0`).
+
+**Note**
+
+*Configuring network varies between operating systems and versions. Please search the web on how to do this for your operating system. Feel free to contact us for support.*
+
+See more details in the [Networking section.](https://docs.waterlinked.com/sonar-3d/sonar-3d-15-networking/index.md)
+
+## 5. Access the Sonar GUI
+
+Open up your web browser (e.g.: Chrome) and enter the fallback IP address `192.168.194.96`. You should now be able to see and use the Sonar 3D-15 GUI.
+
+## Need help?
+
+Check out the [FAQ!](https://docs.waterlinked.com/sonar-3d/sonar-3d-15-faq/index.md)
+
+---
+
+Product: Sonar 3D-15
+Page: https://docs.waterlinked.com/sonar-3d/sonar-3d-15-mechanical/
+
+# Mechanical Integration of the Sonar 3D-15
+
+Here you should find all the information needed for a successful mechanical integration of the Sonar 3D-15 into your system.
+
+## Dimensions
+
+A detailed model (.step) of the Sonar, including the field of view, is available under [Resources](https://docs.waterlinked.com/sonar-3d/sonar-3d-15-resources/index.md)
+
+*Image: Sonar 3D 15 Dimensions* *Image: Sonar 3D 15 Right Side View* The cable can be bent as shown in the image up to 90 degrees without causing any damage. *Image: Sonar 3D 15 Back Dim*
+
+## Field of view
+
+*Image: Sonar 3D 15 FOV*
+
+The Sonar 3D-15 provides an opening angle as described in the tables below for the different modes.
+
+### Low Frequency (1.2 MHz)
+
+| Specification       | Range        |
+| ------------------- | ------------ |
+| Pitch (opening)     | -20° to +20° |
+| Yaw (opening)       | -45° to +45° |
+| Vertical coverage   | 40° total    |
+| Horizontal coverage | 90° total    |
+
+### High Frequency (2.4 MHz)
+
+| Specification       | Range        |
+| ------------------- | ------------ |
+| Pitch (opening)     | -20° to +20° |
+| Yaw (opening)       | -20° to +20° |
+| Vertical coverage   | 40° total    |
+| Horizontal coverage | 40° total    |
+
+---
+
+Product: Sonar 3D-15
+Page: https://docs.waterlinked.com/sonar-3d/sonar-3d-15-electrical/
+
+# Wiring Sonar 3D-15
+
+The tables below shows the pinning of the Sonar 3D-15 interface.
+
+| Interface         | Color          |
+| ----------------- | -------------- |
+| Negative/Ground   | Black          |
+| Positive (10-30V) | Red            |
+| ETH RX+           | Green/White    |
+| ETH RX-           | Green          |
+| ETH TX-           | Orange         |
+| ETH TX+           | Orange/White   |
+| Shielded wire     | Naked (silver) |
+
+**Use a clean power supply**
+
+Power the Sonar 3D-15 from a clean power supply. Electrical noise from a noisy power supply or DC-DC converter can reduce the performance of the sonar.
+
+**Electrical noise from connected equipment**
+
+A clean power supply for the Sonar 3D-15 is not always enough. If the Ethernet is connected to a switch, computer or media converter with a noisy power supply or DC-DC converter, that noise can reach the sonar through the Ethernet cable. Power the connected equipment from a clean supply too.
+
+# IO Boards
+
+The Water Linked IO Board is the easiest solution for testing Water Linked Products like the Sonar 3D-15. They provide an interface for connecting Power and ethernet to the Sonar 3D-15. Read more about how to connect your IO Board to your Water Linked product under "IO-Interface Cards".
+
+# LED Sonar 3D-15
+
+The table below shows the LED behavior of the Sonar 3D-15.
+
+| LED behavior                                          | Description                                 |
+| ----------------------------------------------------- | ------------------------------------------- |
+| No light                                              | Power is off                                |
+| Solid green                                           | Powering on                                 |
+| Flashing green, mostly off (slow, about every second) | Power on, acoustics disabled                |
+| Flashing green, mostly on (slow, about every second)  | Power on, acoustics enabled                 |
+| Flashing green for a few seconds                      | Diagnostics blink initiated from GUI or API |
+| Flashing green (fast, many times a second)            | Sonar is in thermal shutdown                |
+
+---
+
+Product: Sonar 3D-15
+Page: https://docs.waterlinked.com/sonar-3d/sonar-3d-15-networking/
+
+# Networking Sonar 3D-15
+
+The Sonar 3D-15 has several services available over ethernet:
+
+- [Multicast DNS](#multicast-dns-mdns) (mDNS) for easy discovery
+- Web [GUI](https://docs.waterlinked.com/sonar-3d/sonar-3d-15-gui/index.md), providing a visualization of the data collected by the Sonar 3D-15, as well as configuration, [updating of software](https://docs.waterlinked.com/sonar-3d/sonar-3d-15-software-update/index.md) and more.
+- UDP Multicast [data stream](#udp-multicast)
+- [Software updates](https://docs.waterlinked.com/sonar-3d/sonar-3d-15-software-update/index.md)
+
+## Network configuration
+
+### Multicast DNS (mDNS)
+
+The Sonar 3D-15 runs a DHCP client which will attempt to obtain an IP address from a DHCP server (e.g. in a router) on the same network, and supports mDNS: the mDNS name of the Sonar 3D-15 is `waterlinked-sonar`. On a computer which supports mDNS, one can then simply access the web [GUI](https://docs.waterlinked.com/sonar-3d/sonar-3d-15-gui/index.md) at <http://waterlinked-sonar>.
+
+**Note**
+
+If no DHCP server is available on the network, it is recommended to use the [fallback IP](#fallback-ip) or configure a [static IP address](#user-set-ip), as the Sonar 3D-15 can spend up to 5 minutes searching for a DHCP server.
+
+### Fallback IP
+
+The Sonar 3D-15 will always be available with the static IP address: **192.168.194.96**. To be able to connect to the Sonar 3D-15 using it:
+
+- Connect an ethernet cable directly from the Sonar 3D-15 to your computer.
+- For an/the ethernet interface of your computer, configure it to have a static IP address in the same subnet as 192.168.194.96, (e.g. 192.168.194.90) or anything else of the form 192.168.194.xxx if using a subnet of the form 255.255.255.0 (aka 192.168.194.0/24).
+- Activate the ethernet interface of your computer which you configured in the previous step.
+- In a web browser, open http://192.168.194.96 to access the web [GUI](https://docs.waterlinked.com/sonar-3d/sonar-3d-15-gui/index.md).
+
+### User set IP
+
+The IP address of the Sonar 3D-15 can be configured in two ways via the web [GUI](https://docs.waterlinked.com/sonar-3d/sonar-3d-15-gui/index.md):
+
+- DCHP client: An IP address is obtained from a DHCP server (e.g. in a router) on the same network, as mentioned above in [mDNS](#multicast-dns-mdns).
+- Static: Configure the Sonar 3D-15 to use static IP address of your choice.
+
+After the IP configuration of the Sonar 3D-15 is modified, the Sonar 3D-15 needs to be rebooted for the settings take effect.
+
+**Note**
+
+The Sonar 3D-15 takes about 30 seconds to boot, i.e. from it receives power until it starts operating normally.
+
+## UDP multicast
+
+By default, the Sonar 3D-15 uses **UDP Multicast** (`224.0.0.96:4747`), so any device on the local network can receive data without knowing the sonar’s IP. Please see [API](https://docs.waterlinked.com/sonar-3d/sonar-3d-15-api/index.md) for more information on the data on the UDP multicast.
+
+---
+
+Product: Sonar 3D-15
+Page: https://docs.waterlinked.com/sonar-3d/sonar-3d-15-gui/
+
+# GUI
+
+The GUI provides a simple no-setup solution to view the Sonar 3D-15 data and change its settings.
+
+When you first start the Sonar 3D-15 GUI you will be greeted with a view showing the 3D point cloud and various settings. To get familiar with the interface, click the *Image: ?* icon (help overlay). The 3D view can be controlled via mouse and keyboard, or touch controls.
+
+*Image: The help icon in the top left corner of the Sonar 3D-15 GUI*
+
+The help overlay walks you through common features of the Sonar 3D-15 GUI.
+
+---
+
+Product: Sonar 3D-15
+Page: https://docs.waterlinked.com/sonar-3d/sonar-3d-15-config/
+
+# Settings - Sonar 3D-15
+
+## Introduction
+
+A selection of different configurable settings to adjust and fine tune your experience with the Sonar 3D-15.
+
+*Image: Config link*
+
+Access the configuration settings page from the "Settings" sidebar from the main page and following the "Config" link.
+
+*Image: Config link*
+
+### Acoustics
+
+Toggle whether or not to enable the Sonar to send acoustic signals. The 3D point cloud can only be shown when this is enabled.
+
+*Image: Acoustics*
+
+**Important**
+
+Ensure that the Sonar is under water before enabling acoustics, to avoid interference with objects and infrastructure around you.
+
+Acoustics are disabled when the Sonar first boot. You'll see a message in the 3D view about enabling this.
+
+*Image: Acoustics*
+
+### Network
+
+Set how the Sonar 3D-15 is assigned an IP on your network: Automatic IP (DHCP) or Static IP. Default is Automatic IP. For further details regarding network setup, [see Networking](https://docs.waterlinked.com/sonar-3d/sonar-3d-15-networking/index.md).
+
+**Note**
+
+Saved Network Settings are persistent, meaning it is kept on restart.
+
+### Time
+
+Set how the Sonar acquires date and time, NTP Server og Use Computer Time. Default is NTP server (automatically get time sync from the Internet).
+
+**Note**
+
+Using computer time is only valid until the next restart of the Sonar. Saved Time Settings are persistent, meaning it is kept on restart.
+
+### Speed of Sound
+
+Change the speed of sound to reflect the surroundings of the Sonar. Default is **1491 m/s**, the approximate speed of sound in 5-10°C ocean water at 5 meters depth. When using custom speed, the speed must be between 1000 and 2000 m/s.
+
+### Mounting angle
+
+Adjust how the Sonar is mounted on your vehicle / ROV. Valid values are from -90° (downwards) to 90° (upwards). Default mounting angle is 0° (straight ahead).
+
+**Note**
+
+Mounting angle is only stored locally in your browser and not persisted if you access the Sonar GUI from a different browser or device.
+
+*Image: Mounting Angle*
+
+Changing this value will affect how the default rotation of the vision cone and Sonar model is shown in the 3D view.
+
+*Image: 3D point cloud view cone*
+
+### About this Sonar
+
+Displays various version and hardware readouts from your Sonar. The changelog can also be accessed from here (or by clicking the version number in the footer of any other page).
+
+The changelog only shows the latest changes for the firmware version currently installed. Use the [firmware upgrader](#firmware) to see if there are newer versions available.
+
+### Firmware
+
+Allows for upgrading the Sonar's firmware. Click the **Firmware upgrade** button on the **About** page to open a new tab to the firmware updater.
+
+*Image: Upgrade firmware*
+
+The firmware upgrader allows for automatically checking and upgrading the Sonar firmware if neccessary. This requires a working Internet connection to work. Alternatively, an offline (manual) upgrade can be used. [Read more about offline firmware upgrades](https://docs.waterlinked.com/sonar-3d/sonar-3d-15-software-update/#offline-software-update).
+
+If needed, follow the steps to complete the upgrade. Upon completion, the Sonar will reset all settings back to factory default and restart. Firmware upgrade can take a couple of minutes.
+
+**Important**
+
+Keep the Sonar submerged in water to ensure a proper operational temperature during upgrade. Failure to do so may render your Sonar in an inoperable state.
+
+## Advanced
+
+Various advanced settings related to maintenance and troubleshooting the Sonar 3D-15. Toggle the display of these settings by clicking the "Show / Hide" button.
+
+You can [preview the advanced settings on the demo site](https://sonar.demo.waterlinked.com/#/config).
+
+### Blink
+
+Toggle blinking of the Sonar's LED. The LED on the front of the Sonar blinks green for a set duration of time before turning off, confirming connection and operational status.
+
+### Restart
+
+Restarts the Sonar. Restarts usually take between 30 seconds to a minute to complete.
+
+**Note**
+
+Some settings are preserved on restart. These are Network, Time and Integration API settings. Other settings may need to be set again after restart. See each respective section for further details.
+
+### Download Diagnostics
+
+Generates a diagnostic log for Water Linked to assist in diagnosing issues.
+
+*Image: Download diagnostic log*
+
+Click the "Prepare download" button and ensure that the Sonar is submerged in water. Provide a detailed description of the issue in the text box and click "Download".
+
+**Important**
+
+The front of the Sonar should be 0.5m to 2m away from any wall or solid object to ensure ideal conditions before creating a diagnostic log.
+
+Submit a [support ticket](https://waterlinked.com/support) and attach the diagnostic log you just downloaded.
+
+### Integration API
+
+Change how the Sonar transmits data and at what address the integration API is available from. Options are Disabled, Multicast (Default) and Unicast. [Read more about the Integration API](https://docs.waterlinked.com/sonar-3d/sonar-3d-15-api/index.md).
+
+### Update Rate
+
+Toggle the display of an update graph overlay in 3D view which shows how fast data is being received from the Sonar. The graph displays the last 10 seconds of updates along with an average frame rate. The graph can be toggled in the 3D view.
+
+*Image: Update rate graph*
+
+### Factory Reset
+
+Reset all settings to factory defaults and restarts the Sonar. A confirmation is required before initiating a factory reset.
+
+### Connection events
+
+Troubleshoot WebRTC connection issues between the GUI and the Sonar backend. These events relate to the UIs ability to communicate with the Sonar to establish the video streams, connection to the API, read system status and so on.
+
+---
+
+Product: Sonar 3D-15
+Page: https://docs.waterlinked.com/sonar-3d/sonar-replay/
+
+# Sonar Replay
+
+Sonar Replay allows play back of recordings taken with the [Sonar 3D-15](https://waterlinked.com/3dsonar) directly in your browser. You can access [Sonar Replay here](https://sonar.replay.waterlinked.com). The interface is similar to that of the Sonar 3D-15, but with some changes.
+
+All processing is done in your browser and not uploaded anywhere.
+
+*Image: Sonar Replay Main View*
+
+**Note**
+
+Sonar Replay is still in development. Some features may not be fully functional or implemented yet.
+
+Click the file input to select a file or drag and drop a file onto the browser window. Alternatively use one of the provided examples by clicking "Load demo".
+
+Processing time depends on the file size, device and browser. While processing, an estimated remaining time is shown.
+
+*Image: Sonar Replay Processing Recording*
+
+**Note**
+
+We recommend recordings smaller than 300 MB for the best experience.
+
+## Play back
+
+Once processing is complete, the 3D point cloud is shown and play back will start immediately. Scrub through the recording using the play back slider, pause, adjust play back speed and get an overview of the recording with "Chapters".
+
+*Image: Sonar Replay*
+
+## Chapters
+
+Sonar Replay will automatically create chapter previews of the provided recording. Access this by clicking the "Chapters" button or by hitting `C` on your keyboard. Note that all recorded timestamps are in UTC (Coordinated Universal Time) and reflect the sonar's time settings at the time of recording.
+
+*Image: Sonar Replay*
+
+**Tip**
+
+Quickly jump to a chapter by clicking the preview image.
+
+Chapter preview can be expanded to a larger version by clicking the magnifying glass icon that appears when hovering the chapter preview.
+
+*Image: Sonar Replay*
+
+## Adjust settings
+
+Much like the real Sonar 3D-15, settings can be adjusted to better fit your use case and observe the recording. Toggle the settings tray by clicking the "Settings" button or hit `S` on your keyboard. From here many settings can be adjusted like point size, color palette and toggling elements in the 3D view.
+
+*Image: Sonar Replay*
+
+## Help
+
+Get a quick overview of all main parts of the interface by clicking the `?` (Question) icon top left or by hitting `H` on your keyboard.
+
+*Image: Sonar Replay*
+
+---
+
+Product: Sonar 3D-15
+Page: https://docs.waterlinked.com/sonar-3d/sonar-3d-15-time/
+
+# Time
+
+The sonar continously attempts to synchronize time using the Network Time Protocol (NTP). When not synchronized with NTP, it is also possible to set time manually.
+
+## Supported versions
+
+Supported on Sonar 3D-15 starting with release 1.7.1
+
+See [Software Updates](https://docs.waterlinked.com/sonar-3d/sonar-3d-15-software-update/index.md) for update instructions.
+
+## Importance of setting time
+
+The sonar does know the current time when booting, and initial timestamps output from the sonar will be relative to some arbitrary time in the past. It is recommended to synchronize the sonar's time before using its output.
+
+## NTP server address configuration: auto or custom
+
+The NTP server address can be configured as either "auto" or a specific server address. When NTP server address is configured as "auto", the sonar will attempt to reach a default pool of internet time servers. The configuration is persisted across reboots.
+
+## Setting manual time
+
+When the sonar has not yet achieved NTP sync it is possible to set time manually. This is useful in deployment scenarios without a reachable NTP server, or as a fallback until an NTP server becomes available. A manually set time will be disregarded if the sonar later achieves NTP sync.
+
+## Time status
+
+The sonar separates between NTP configuration and time status. Time status consists of the following fields:
+
+| Field                         | Description                                                               |
+| ----------------------------- | ------------------------------------------------------------------------- |
+| `system_time`                 | system time                                                               |
+| `ntp_synced`                  | true if synchronized to NTP source, false otherwise                       |
+| `ntp_synced_to`               | address the sonar is synchronized to if NTP is synchronized, "" otherwise |
+| `ntp_seconds_since_last_sync` | seconds since last NTP sync if NTP is synchronized                        |
+
+## NTP Force sync
+
+A NTP force sync operation can be triggered which will attempt to achieve NTP sync within a specified timeout. Upon achieving sync, or when the timeout expires, the operation will respond with the following fields:
+
+| Field     | Description                                                   |
+| --------- | ------------------------------------------------------------- |
+| `success` | true if NTP sync was achieved within timeout, false otherwise |
+| `message` | human-readable message                                        |
+| `status`  | Time status as described [here](#time-status)                 |
+
+**Warning**
+
+`success` true means the sonar acieved NTP sync. To assert the sonar is synchronized to a specific NTP server, check the returned status.
+
+**Warning**
+
+The operation can cause abrupt jumps in system time, and is not recommended for use while reading sonar output.
+
+## Web GUI
+
+On supported versions there is a "Time" section in the Config page.
+
+## HTTP API
+
+The HTTP API allows configuration and inspection of time on the sonar. See [HTTP API](https://docs.waterlinked.com/sonar-3d/sonar-3d-15-api/#http-api).
+
+---
+
+Product: Sonar 3D-15
+Page: https://docs.waterlinked.com/sonar-3d/sonar-3d-15-api/
+
+# Integration API Sonar 3D-15
+
+## Introduction
+
+The **Water Linked Sonar 3D-15** provides real-time 3D views of underwater environments using a low-bandwidth **Range Image Protocol (RIP2)**. This protocol efficiently transmits data such as 3D points or grayscale bitmaps over UDP, enabling live visualization, analysis, or archival for later use.
+
+The Sonar 3D-15 also exposes a HTTP API for configuration and inspection of system state.
+
+A Python example implementation of the Sonar API is available on [github](https://github.com/waterlinked/wlsonar).
+
+______________________________________________________________________
+
+## Range Image Protocol (RIP2)
+
+RIP2 is a compact format for range and bitmap images, designed for \<10 Mbit bandwidth.
+
+**NOTE**: Some Sonar 3D-15 releases support sending RIP1 packets. RIP1 will be removed in a future release.
+
+### Packet structure
+
+The packet format is designed to fit within a single UDP packet, introducing an upper limit of 65,507 bytes.
+
+This is the structure of a RIP2 packet:
+
+| Number of bytes                     | Description                                                                                              |
+| ----------------------------------- | -------------------------------------------------------------------------------------------------------- |
+| 4                                   | 0x82 0x73 0x80 0x50, Identifier which reads "RIP2" in ASCII                                              |
+| 4                                   | Packet length (including identifier, packet length, payload and checksum)                                |
+| payload length (packet length - 12) | Encoded protobuf message, compressed with [Snappy](<https://en.wikipedia.org/wiki/Snappy_(compression)>) |
+| 4                                   | IEEE 802.3 CRC-32 of the preceding bytes in the packet                                                   |
+
+**Decoding Steps**:
+
+1. Verify the "RIP2" ID.
+1. Read packet length.
+1. Read compressed payload and CRC-32, and verify the CRC-32.
+1. Decompress the payload into an encoded protobuf packet.
+1. Decode into the `Packet` message type (see `.proto` [file](#protobuf-packet-description))
+1. Use `.msg.type_url` to identify the contained message.
+1. Decode `.msg.value` into that message type (see `.proto` [file](#protobuf-packet-description))
+
+______________________________________________________________________
+
+### Transmission
+
+RIP2 transmission is disabled by default. The HTTP API can be used to configure UDP multicast to `224.0.0.96:4747`, or UDP unicast to a given destination address and port. The configuration is persistent, meaning it is kept on restart.
+
+UDP multicast allows transmitting RIP2 packets to devices on the local network without requiring the sonar to know the receiver's IP, and vice versa.
+
+UDP unicast allows transmitting RIP2 packets to a given destination address and port, and can be routed across networks.
+
+Because UDP does not guarantee delivery or ordering, packets may be lost, reordered, or duplicated. Use message sequence numbers to address this.
+
+It is also possible to record RIP2 packets through the GUI.
+
+______________________________________________________________________
+
+### Image Sizes and Update Rates
+
+| **Mode**       | **Resolution (W×H)** | **FOV (H×V)** | **Rate** |
+| -------------- | -------------------- | ------------- | -------- |
+| Low Frequency  | 256 × 64             | 90° × 40°     | 5 Hz     |
+| High Frequency | 256 × 64             | 40° × 40°     | 20 Hz    |
+
+______________________________________________________________________
+
+### Message Types
+
+RIP2 supports several Protobuf-encoded messages. See [Protobuf packet description](#protobuf-packet-description) for message definitions. Some key messages are described below.
+
+#### `BitmapImageGreyscale8`
+
+- 8-bit grayscale; each pixel = signal strength or shaded depth.
+- `type` enum differentiates **signal strength** vs. **shaded**.
+
+#### `RangeImage`
+
+- Each pixel represents distance (radius) to the strongest reflection.
+- `0` = no valid data.
+- `radius = pixelValue * imagePixelScale`.
+
+#### `ImuBatch`
+
+The sonar has an internal IMU that measures specific force and rate of turn 100 times per second. The sonar collects these samples and sends them in batches. Each `ImuBatch` message holds the samples taken since the previous message, and every sample has its own timestamp.
+
+| Property                       | Value                                               |
+| ------------------------------ | --------------------------------------------------- |
+| IMU sample rate                | 100 Hz, one sample every 10 ms                      |
+| `ImuBatch` message rate        | About 10 messages per second. The rate is not fixed |
+| Samples per `ImuBatch` message | 2 or more, given by the `samples` field             |
+| Latency                        | Below 100 ms during normal operation                |
+
+**Note**
+
+The IMU sample rate and the `ImuBatch` message rate are two different numbers. The IMU samples at 100 Hz. The sonar sends about 10 `ImuBatch` messages per second, each with several samples.
+
+To get the full 100 Hz series from the batches:
+
+1. Read `samples` to get the number of samples in the message. The number varies from message to message.
+1. For sample number `i`, counting from 0, read the time from `timestamp[i]` and the x, y, z values from index `3*i`, `3*i + 1` and `3*i + 2` of `specific_force` and `rate_of_turn`.
+1. Append the samples from each new message to the samples you already have.
+1. Check `batch_sequence_id`. It increases by one for each message, so a gap means a message was lost.
+
+Details:
+
+- The sonar does not filter or resample the data.
+- The IMU itself outputs each sample as an average over the 10 ms sample period ending at its timestamp, not an instantaneous reading. To integrate, multiply each sample by 10 ms and sum. The result is valid at the timestamp of the last sample used.
+- `specific_force` and `rate_of_turn` are flat arrays with three values per sample, in x, y, z order, in m/s² and rad/s. Axes follow the sonar coordinate conventions below.
+- Measurements are made at the position of the internal IMU within the sonar. The position offset relative to point cloud origin is -22 mm in x, -46 mm in y and -3 mm in z.
+- Output in batches, with latency below 100 ms during normal operation.
+- Expect occasional spikes in latency.
+- Expect spikes in latency during configuration.
+- Output while acoustics are enabled.
+- Disabled by default. Enable using the HTTP API.
+
+______________________________________________________________________
+
+### Coordinate and Image Conventions
+
+**Axes** (right-handed):
+
+- **Origin**: The point cloud origin (`x = 0`, `y = 0`, `z = 0`) is located at the mechanical center of the front transducer/receiver surface. The front surface is the `x = 0` plane; `y = 0` is centered across the `122 mm` width, and `z = 0` is centered across the `80 mm` height, with positive `z` pointing downward.
+- **x**: forward
+- **y**: right
+- **z**: downward
+
+**Image**:
+
+- Horizontal FOV (`fovH`) spans width.
+
+- Vertical FOV (`fovV`) spans height.
+
+- `(px, py)` maps to `(yaw, pitch)`:
+
+  ```python
+  yaw = (px / (width - 1))  * fovH - (fovH / 2)
+  pitch = (py / (height - 1)) * fovV - (fovV / 2)
+  ```
+
+**Example: Converting Range Image to 3D**:
+
+```cpp
+// Convert pixelValue to radius in meters
+if (pixelValue == 0) {
+  return Undefined; // no valid data
+}
+radius = pixelValue * imagePixelScale;
+
+// Convert (yaw, pitch) from degrees to radians
+yaw   = deg2rad((px / (width - 1))  * fovH - (fovH / 2));
+pitch = deg2rad((py / (height - 1)) * fovV - (fovV / 2));
+
+// Cartesian conversion (x forward, y right, z down)
+x = radius * cos(pitch) * cos(yaw);
+y = radius * cos(pitch) * sin(yaw);
+z = -radius * sin(pitch); // z is downward
+```
+
+______________________________________________________________________
+
+### Protobuf packet description
+
+The Sonar 3D-15 protobuf messages that are transmitted by the sonar is documented in a [.proto](https://github.com/waterlinked/wlsonar/blob/main/src/wlsonar/range_image_protocol/_proto/WaterLinkedSonarIntegrationProtocol.proto) file. The `.proto` file is used to generate code for decoding the messages in any of the [supported programming languages](https://protobuf.dev/reference/).
+
+Refer to the full [protocol specification](https://protobuf.dev/) and the [wlsonar](https://github.com/waterlinked/wlsonar) Python library for an example implementation.
+
+**Compatibility Notes**
+
+- Additional message types/fields may be introduced.
+- Decoders should ignore unrecognized messages.
+- Major breaking changes will involve a new protocol identifier.
+
+## HTTP API
+
+The Sonar 3D-15 exposes a HTTP API for configuration and inspection of system state. The HTTP API is exposed on port 80 and uses paths rooted at `/api/v1/integration/`. JSON is used for request and response bodies. The HTTP API is documented with a [swagger.json](https://docs.waterlinked.com/sonar-3d/sonar-3d-15-api-swagger/swagger.json) file. This file can be opened in a compatible viewer such as [this one](https://petstore.swagger.io/?url=https://docs.waterlinked.com/sonar-3d/sonar-3d-15-api-swagger/swagger.json). Example code using the HTTP API exists on [github](https://github.com/waterlinked/Sonar-3D-15-api-example).
+
+---
+
+Product: Sonar 3D-15
+Page: https://docs.waterlinked.com/sonar-3d/sonar-3d-15-software-update/
+
+# Software Updates
+
+Keeping your Sonar 3D-15 up to date is highly recommended. You can update the software [automatically](#automatic-software-update) or [manually (offline)](#offline-software-update).
+
+**Warning**
+
+**Thermal protection is disabled during software upgrades.**\
+Make sure the Sonar 3D-15 is submerged in water (or otherwise cooled) throughout the update to prevent overheating.
+
+Allowing the sonar to shut down during upgrade might permanently damage the Sonar.
+
+______________________________________________________________________
+
+## Automatic Software Update
+
+1. **Connect to the Internet**\
+   Connect the Sonar 3D-15’s Ethernet interface (via the I/O card) to a network with internet access.
+
+**Note**
+
+If you are using a personal computer, you may need to bridge your computer’s network interfaces (e.g., Wi-Fi to Ethernet) so that the Sonar 3D-15 can reach the internet.
+
+1. **Open the firmware upgrader**\
+   In the Sonar GUI, navigate to **Settings → Go to sonar config → About → Firmware upgrade**, or go directly to http://\[IP_ADDRESS_OF_THE_SONAR\]:9000/#/ in your web browser.
+1. **Check and Install**\
+   The GUI automatically checks for new software versions. If an update is found, follow the on-screen instructions to install it.
+
+______________________________________________________________________
+
+## Offline Software Update
+
+1. **Get Current Version and Chip ID**\
+   In the Sonar GUI, select **Settings → Go to sonar config → About** to note the current software version and the **Chip ID**.
+
+1. **Download the Update Package**\
+   Visit the [update server](https://update.waterlinked.com/) to locate the correct `.wlup` file for your Sonar’s Chip ID. Confirm that the downloaded version is newer than your current version.
+
+1. **Set System Time (If Needed)**\
+   If you encounter an error (e.g., `Failed: Error upgrading: resize: non-zero exit code: exit status 1`), you must set the system time:
+
+   - Open the Sonar GUI and select **Settings** → **Go to sonar config**
+   - Under **Time** choose **use computer time** and click **save**.
+
+1. **Upload the Update File**\
+   Return to: http://\[IP_ADDRESS_OF_THE_SONAR\]:9000/#/ Select **Software upgrade**, choose **Manual upload**, and then upload the `.wlup` file.
+
+1. **Complete the Upgrade**\
+   Wait for the Sonar to finish applying the update. Keep it submerged to avoid overheating.\
+   After completion, the Sonar 3D-15 will reboot with the new software version.
+
+______________________________________________________________________
+
+If you have any questions or run into issues, please consult the release notes and check out the [Sonar 3D-15 FAQ](https://docs.waterlinked.com/sonar-3d/sonar-3d-15-faq/index.md) or contact our support team.
+
+---
+
+Product: Sonar 3D-15
+Page: https://docs.waterlinked.com/sonar-3d/sonar-3d-15-deep-trekker-rov/
+
+# Integrating onto Deep Trekker PIVOT ROV
+
+______________________________________________________________________
+
+## Introduction
+
+This is a manual on how to install the Water Linked Sonar 3D-15 for the Deep Trekker PIVOT ROV. We recommend that you contact Deep Trekker to purchase the Sonar 3D-15, along with all parts to allow for installation on your Deep Trekker vehicle. You can contact [support@deeptrekker.com](mailto:support@deeptrekker.com) or [sales@deeptrekker.com](mailto:sales@deeptrekker.com) for this. Other documentation and information can be found at:
+
+- [Deep Trekker PIVOT ROV Support](https://support.deeptrekker.com/vehicles/rovs/pivot/getting-started)
+
+______________________________________________________________________
+
+## What's in the box
+
+The Sonar 3D-15 from Water Linked is normally shipped with an attached I/O Interface board. If you have bought the Sonar 3D-15 and Integration Kit from Deep Trekker, you will have a Deep Trekker (DT9636) connector instead of the I/O Interface. In that case, follow the integration instructions from Deep Trekker.
+
+______________________________________________________________________
+
+## What You’ll Need
+
+To follow this guide, you will need the following:
+
+- An Ethernet cable
+
+  - *To connect the Deep Trekker Controller to your PC*
+
+- Correct connector
+
+  - *Deep Trekker DT9636*
+
+- A mount (Sonar 3D-15 to ROV)
+
+  - *An example can be downloaded from here: [3D step file](https://docs.waterlinked.com/sonar-3d/stp_files/sonar_mount_1.stp)*
+
+- Correct screws
+
+  - *See the [Mounting](#mounting) section*
+
+______________________________________________________________________
+
+## Connector Setup
+
+**Testing the Sonar 3D-15 Separately**
+
+If the I/O Interface board is attached, the Sonar 3D-15 can be tested directly using an Ethernet cable and a power supply. If you wish to test the device on its own before integration, follow the general Quickstart tutorial, available here: [Quickstart](https://docs.waterlinked.com/sonar-3d/sonar-3d-15-quickstart/).
+
+**Connecting to Deep Trekker ROV**
+
+The most common solution is to terminate a Deep Trekker connection port cable (DT9636) directly to the cable of the Sonar 3D-15. To do this, we recommend the following procedure:
+
+1. **Remove the I/O board**. After this step, the I/O board is no longer needed for normal operation. The cables from the Sonar 3D-15 are shown in the picture below.
+
+1. **Terminate a Deep Trekker (DT9636) connection** to the Sonar 3D-15 cable using the table and pinmap below.
+
+   | Sonar Cable Type | Sonar Cable Color | Pin Number 9636 Deep Trekker Connector 7-pole (Female) Rebuild Kit |
+   | ---------------- | ----------------- | ------------------------------------------------------------------ |
+   | DC-              | Black             | 1                                                                  |
+   | DC+              | Red               | 2                                                                  |
+   | RX+              | Green/White       | 6                                                                  |
+   | RX-              | Green             | 5                                                                  |
+   | TX+              | Orange/White      | 4                                                                  |
+   | TX-              | Orange            | 3                                                                  |
+   | NC               | NC                | 7                                                                  |
+
+1. **Add a waterproof seal** around the termination.
+
+**Note**
+
+The termination has to be waterproof and needs to withstand the depths of which you will be running your ROV.
+
+______________________________________________________________________
+
+## Mounting
+
+The Sonar 3D-15 needs to be physically attached to the Deep Trekker ROV. A possible option on how to do this will be listed here. There are many different approaches to achieve this, and this approach is only listed to provide an idea.
+
+1. **Create or find a suitable mount**
+
+   An example 3D step file of a mount is found here: [Download 3D step file](https://docs.waterlinked.com/sonar-3d/stp_files/sonar_mount_1.stp)
+
+   **Note**
+
+   Choose a 3D print material that can withstand the expected operating conditions.
+
+1. **Identify the screws and mount to use**
+
+   Use `[M4x (5.0 + X) mm]` screws to attach the Sonar 3D-15 to the mount, and use `[M4x (7.0 + X) mm]` screws with hex nuts and washers to attach the mount to the platform in front of the Deep Trekker. Exchange the *X* with the thickness of your mount.
+
+   For example, for a 3.0mm thick mount *(as the given 3D print)*, the following is sufficient:
+
+   - 4x `M4x8.0mm` screws
+   - 4x `M4x10.0mm` screws
+   - 4x `M4` Hex Nuts
+   - 4x `M4` Washers
+
+   **Warning**
+
+   To avoid damaging the Sonar 3D-15, make sure the screws are not too long.
+
+1. **Attach the mount to the Sonar 3D-15**
+
+1. **Attach the mounted Sonar 3D-15 to the Deep Trekker ROV**
+
+   We recommend putting the Sonar 3D-15 on the platform in the front for the Deep Trekker. In that way, the Sonar 3D-15 can be tilted by using the controller of the ROV, without blocking the Sonar 3D-15’s field of view.
+
+**Note**
+
+Make sure the Sonar 3D-15 and cable are neatly and securely attached before use.
+
+______________________________________________________________________
+
+## Connection steps
+
+### 1. **Connect to the bulkhead**
+
+Connect the Sonar 3D-15 cable into one of your Deep Trekker ROV's free Ethernet ports on the Bulkhead of the DeepTrekker.
+
+### 2. **Connect the top side**
+
+Connect one end of an Ethernet cable to the Deep Trekker controller’s Ethernet port, and the other end to your computer.
+
+### 3. **Turn on the drone**
+
+Click the power button on the Deep Trekker controller and let the drone boot up.
+
+**Warning**
+
+To avoid potential power hazard or errors, make sure all cables are securely connected before you turn on the controller. Do not connect sensors to the Deep Trekker while the power is on.
+
+### 4. **Access the Sonar 3D-15 GUI**
+
+The Sonar 3D-15 GUI is accessed by entering the Sonar 3D-15's IP-address into the browser running on the computer connected to the controller.
+
+Both the PC and Deep Trekker need to have DHCP enabled. This is standard for most computers and is normally enabled. But, to check if your computer has DHCP enabled, do the following:
+
+______________________________________________________________________
+
+**Checking DHCP for Windows:**
+
+**Option 1:**
+
+1. Open **Settings** > **Network & Internet**.
+1. Click on **Ethernet**
+1. Select your active connection.
+1. Scroll to IP-address settings:
+   - If it says **Automatic (DHCP)** → it's enabled.
+   - If it says **Manual** → DHCP is off.
+
+**Option 2:**
+
+1. Run the following command in the windows terminal
+
+   ```sh
+   ipconfig /all
+   ```
+
+1. Look for the section **Ethernet adapter Ethernet** and the line **DHCP Enabled** (green arrow)
+
+1. If **DHCP Enabled** is set to **Yes**, then DHCP is enabled.
+
+______________________________________________________________________
+
+**Checking DHCP for Linux:**
+
+1. Run the following in the terminal:
+
+```sh
+for iface in $(ip -o link show | awk -F': ' '{print $2}'); do
+  echo "Interface: $iface"
+  ip addr show "$iface" | grep -q dynamic && echo "  --> DHCP detected" || echo "  --> Static or unknown"
+done
+```
+
+If you see **--> DHCP detected**, your PC has DHCP enabled and you are ready to continue.
+
+If DHCP is disabled, please enable this on your computer.
+
+______________________________________________________________________
+
+**Finding and connecting to the IP-address of the Sonar 3D-15**
+
+You need to determine which IP-address has been automatically assigned to it by the Deep Trekker system. Once located, entering it into your browser will display a page like the one below — in this example, the Sonar 3D-15 is using `10.77.0.7`.
+
+**Warning**
+
+Don't operate the Sonar 3D-15 out of water for any long periods. To avoid overheating of the Sonar 3D-15, **don’t click the green button “Enable Acoustics”** until the ROV is submerged in water.
+
+Acoustics is always disabled when first booting up the Sonar 3D-15, and will be turned on once clicking this button. The Sonar 3D-15 will automatically turn itself off if too hot, but will take some time to cool down, it's best to avoid this happening.
+
+To figure out what the correct IP-address is, do the following:
+
+1. **Get an overview of the network**
+
+   Click **Menu -> Settings -> Network**. This will show a list of the IP-addresses of the connected sensors on the DeepTrekker. At this time, the Sonar 3D-15 does not appear in the list, even when connected.
+
+1. **Test and find the IP-address**
+
+   The ROV usually assigns connected devices using a base IP-address, in this example, `10.77.0.X`. It's possible your ROV has a different base, use the one shown on your Controller.
+
+   To locate the Sonar 3D-15's IP-address, test an address that doesn't appear in the network list — preferably one just above the highest one in the list.
+
+   - For example, if the highest IP-address on the list of the Deep Trekker Controller Network section is the DVL A50 with `10.77.0.6`, try accessing the Sonar 3D-15 with `10.77.0.7` or `10.77.0.8` in the browser
+   - Or, if all addresses between `10.77.0.1` - `10.77.0.7` are on the list, except for `10.77.0.4`, try the IP-address `10.77.0.4` for the Sonar 3D-15.
+
+**Tip**
+
+You can also access the GUI on the Sonar 3D-15's fallback address `192.168.194.96`,this is explained in more detail in the general Quickstart guide, which can be found at [Quickstart](https://docs.waterlinked.com/sonar-3d/sonar-3d-15-quickstart/) .
+
+### 5. **Put the ROV into the water**
+
+You are now ready to put the ROV into the water.
+
+### 6. **Enable acoustics**
+
+When ready, click the ”Start acoustics” button to initiate the Sonar 3D-15. It will display a 3D point cloud in the GUI representing the area in front of the Sonar 3D-15.
+
+You are now ready to use the Water Linked Sonar 3D-15 with the Deep Trekker ROV!
+
+---
+
+Product: Sonar 3D-15
+Page: https://docs.waterlinked.com/sonar-3d/sonar-3d-15-blueye-rov/
+
+# Integrating onto Blueye X3 ROV
+
+______________________________________________________________________
+
+## Introduction
+
+This is a manual on how to install the Water Linked Sonar 3D-15 for the Blueye X3 ROV. We recommend that you contact Blueye to purchase the Sonar 3D-15, along with all parts to allow for installation on your Blueye vehicle. You can contact Blueye at [contact@blueye.no](mailto:contact@blueye.no) or [blueyerobotics.com/contact/sales](https://www.blueyerobotics.com/contact/sales) for this. General documentation and information from Blueye can be found here:
+
+- [Blueye General support](https://support.blueye.no)
+- [Blueye X3 ROV User Manual](https://support.blueye.no/hc/en-us/articles/4868560476316-Blueye-X3-User-Manual-PDF)
+
+______________________________________________________________________
+
+## What's in the box
+
+The Sonar 3D-15 from Water Linked is normally shipped with an attached I/O Interface board. However, if you have purchased the Sonar 3D-15 along with the Integration Kit from Blueye, which we recommend, it will include a pre-terminated connector instead of the I/O Interface board. In that case, follow the integration instructions provided by Blueye.
+
+______________________________________________________________________
+
+## Connector Setup
+
+**Testing the Sonar 3D-15 Separately**
+
+If the I/O Interface board is attached, the Sonar 3D-15 can be tested directly using an Ethernet cable and a power supply. If you wish to test the device on its own before integration, follow the general Quickstart tutorial, available here: [Quickstart](https://docs.waterlinked.com/sonar-3d/sonar-3d-15-quickstart/).
+
+**Connecting to Blueye ROV**
+
+Please contact Blueye to obtain customized terminations and cables for connecting the Blueye ROV to the Sonar 3D-15. This guide will assume terminated cables provided from Blueye.
+
+______________________________________________________________________
+
+## Mounting
+
+The Sonar 3D-15 needs to be physically attached to the Blueye ROV. Blueye can provide a custom mount designed to fit the Sonar 3D-15. Please contact Blueye for further details.
+
+1. **Get a suitable mount**
+
+   This is the mount from Blueye, with both space for the Sonar 3D-15 and a servo motor that can change the angle of the Sonar 3D-15 field-of-view.
+
+1. **Identify the screws to use**
+
+   Use **M4 × 10 mm (ISO14583 A4)** screws with **M4 (ISO 7089 A4)** washers to attach the Sonar 3D-15 to the mount.
+
+   **Warning**
+
+   To avoid damaging the Sonar 3D-15, make sure the screws are not too long. In this example, 10 mm long screws with washers are suitable for the mounting setup.
+
+1. **Attach the mount to the Sonar 3D-15**
+
+1. **Attach the mount with the Sonar 3D-15 to the Blueye ROV**
+
+   Use the star knob to attach and tighten the mount to the Blueye.
+
+1. **Connect the cables**
+
+   Please make sure the cables are neatly attached, not blocking the view for either a Water Linked DVL or the Sonar 3D-15.
+
+**Warning**
+
+Make sure the Blueye ROV is turned off and without power before connecting the cables.
+
+**Note**
+
+Make sure the Sonar 3D-15 and cable are neatly and securely attached to the mount before use.
+
+______________________________________________________________________
+
+## Connection steps
+
+### 1. **Turn on the Blueye ROV as normal**
+
+Please see Blueye's manual for standard startup procedure.
+
+**Warning**
+
+To avoid potential power hazard or errors, make sure every cable is well connected before you turn on the ROV. Do not connect sensors to the Blueye while the power is on.
+
+### 2. **Connect your PC/Mac/phone to the Blueye Wi-Fi**
+
+Most devices connected to the Blueye Wi-Fi—such as a PC, Mac, or smartphone—can display the Sonar 3D-15 GUI directly in their web browser.
+
+To access the GUI, first go to the Wi-Fi settings of your selected device and connect to the Wi-Fi of the Blueye ROV with **SSID: “Blueye_XXXXXX”**. Use the default password **1234567890**.
+
+**Note**
+
+Accessing the sonar GUI in a browser on the same smartphone running the Blueye app will interrupt ROV control. To avoid this, use a separate device—preferably a computer—for a better user experience and larger screen view.
+
+### 3. **Identify the IP-address of the Sonar 3D-15**
+
+By standard, the local hostname of the Sonar 3D-15 is **waterlinked-sonar.lan** or **waterlinked-sonar.local**. Enter these in your web browser.
+
+**Warning**
+
+Don't operate the Sonar 3D-15 out of water for any long periods.
+
+**Don’t click the green button “Enable Acoustics”** until the ROV is submerged in water to avoid overheating of the Sonar 3D-15.
+
+Acoustics are always disabled when first booting up the Sonar 3D-15, and will be turned on once clicking this button. The Sonar 3D-15 will automatically turn itself off if too hot, but will take some time to cool down, it's best to avoid this happening.
+
+If working, the browser will display a page like the one below — in this example, the Sonar 3D-15 is using the local hostname `waterlinked-sonar.lan` on Google Chrome on a separate computer.
+
+The following picture is an example of the Sonar 3D-15 GUI on a Android phone using the IP-address `192.168.1.233`.
+
+**Note**
+
+The Blueye might take a minute to boot up all the devices properly. If these local hostnames don't work immediately, it might be that the ROV just hasn't fully initialized them yet.
+
+If these local hostnames don't show the GUI in your browser, the Blueye system has assigned the Sonar 3D-15 a different IP-address, and you need to determine which IP address has been assigned to the Sonar 3D-15.
+
+To do this, we recommend downloading an app on your phone to find all IP-addresses on the Blueye Wi-Fi. WiFiman by Ubiquiti is a good and free option, it can be downloaded from [Google Play](https://play.google.com/store/apps/details?id=com.ubnt.usurvey&pcampaignid=web_share) or [App Store](https://apps.apple.com/us/app/ubiquiti-wifiman/id1385561119).
+
+**Note**
+
+There are many options of apps and programs that can find all IP-addresses on the network. Fing is another app that works, or you can also perform an IP scan on a computer.
+
+Once installed and inside the WiFiman app, go to **Discovery** and scan the network. A list of all connected devices on the network will show, similar to the following:
+
+Find the IP-address corresponding to the Water Linked Sonar 3D-15. In the picture, this is the **192.168.1.233**. Enter this IP-address into your browser to see the Sonar 3D-15 GUI.
+
+### 5. **Put the drone in the water**
+
+You are now ready to put the ROV in the water.
+
+### 6. **Enable acoustics**
+
+When ready, click the ”Start acoustics” button to initiate the Sonar 3D-15. It will display a point cloud in the GUI representing the 3D space in front of the Sonar 3D-15.
+
+You are now ready to use the Water Linked Sonar 3D-15 with the Blueye ROV!
+
+---
+
+Product: Sonar 3D-15
+Page: https://docs.waterlinked.com/sonar-3d/sonar-3d-15-bluerov-integration/
+
+# Integrating onto BlueROV2
+
+______________________________________________________________________
+
+## Introduction
+
+This is a manual on how to install the Water Linked Sonar 3D-15 for the BlueROV2. Documentation and information about the BlueROV2 can be found at:
+
+- [BlueRobotics Help Center](https://bluerobotics.com/help-center/)
+- [BlueRobotics Contact Us](https://bluerobotics.com/contact/)
+- [BlueRobotics Technical Reference](https://bluerobotics.com/learn/technical-reference/)
+
+______________________________________________________________________
+
+## What's in the box
+
+The Sonar 3D-15 from Water Linked is normally shipped with an attached I/O Interface board.
+
+______________________________________________________________________
+
+## Prerequisites
+
+Before starting the integration, ensure you have all the necessary tools and parts ready.
+
+### Tools Required
+
+- Soldering iron and solder
+- Wire strippers / cutters
+- Heat gun or lighter (for heat shrink)
+- Small flathead screwdriver
+- Hex key set (for opening ROV and mounting)
+
+### Parts Required
+
+- **[BlueROV2 Roof Rack](https://bluerobotics.com/store/rov/bluerov2-accessories/rov-roof-rack/)**: To mount the sonar.
+- **Sonar Mount**: Custom mount for Sonar 3D-15.
+  - *Download the example [3D step file](https://docs.waterlinked.com/sonar-3d/stp_files/sonar_mount_1.stp)*
+- **Mounting Screws**:
+  - 4x M4 screws (length depends on mount thickness) for Sonar-to-Mount.
+  - 4x M4 screws + nuts + washers for Mount-to-ROV.
+- **Connectors**:
+  - 2x Spade connectors (or ring terminals) for power.
+  - 1x JST 4-pin connector (GH type usually used with BlueROV2 devices, verify pitch).
+- **[WetLink Penetrator 6.5mm (Low Compression)](https://bluerobotics.com/store/cables-connectors/penetrators/wlp-vp/)**: For passing cable into the enclosure.
+- **Ethernet Switch**:
+  - Must be installed in the BlueROV2. See [Ethernet Switch Installation Guide](https://bluerobotics.com/learn/ethernet-switch-installation-guide-for-the-bluerov2/).
+
+______________________________________________________________________
+
+## 1. Prepare the Connectors
+
+**Testing the Sonar 3D-15 Separately**
+
+If the I/O Interface board is attached, the Sonar 3D-15 can be tested directly using an Ethernet cable and a power supply. If you wish to test the device on its own before integration, follow the general Quickstart tutorial, available here: [Quickstart](https://docs.waterlinked.com/sonar-3d/sonar-3d-15-quickstart/).
+
+**Connecting to the BlueROV2**
+
+To connect the Sonar 3D-15 to the BlueROV2, you have to attach connectors to each of the wires from the Sonar 3D-15. You have to make the final cable assembly resemble the images below - with the cable towards the Sonar 3D-15 **on the left** and their JST connectors for the BlueROV2 **on the right**.
+
+The installation procedure for the Sonar 3D-15 is very similar to the Water Linked DVL installation, which BlueRobotics has an excellent guide for. We recommend reviewing this guide before proceeding. It can be found here:
+
+[DVL Installation Guide for BlueROV2](https://bluerobotics.com/learn/dvl-a50-integration/#installing-the-water-linked-dvl-extension)
+
+For the remainder of this Sonar 3D-15 guide, we assume you are familiar with the BlueROV2 and its installation procedures.
+
+______________________________________________________________________
+
+To install the Sonar 3D-15 for the BlueROV2, perform the following procedure:
+
+1. **Remove the I/O board**. Measure out the required length outside the ROV. Then cut the Sonar cable to that length plus approximately *30cm* for inside the ROV.
+
+   After this step, the I/O board is no longer needed for normal operation. The cables from the Sonar 3D-15 are shown in the picture below.
+
+   **Warning**
+
+   The Sonar 3D-15 cable is permanently attached and non-replaceable inside the Sonar 3D-15 If you cut the cable too short you will either have to splice the cable with another cable, or order a new Sonar 3D-15. **Measure twice, cut once!**
+
+1. **Assemble a waterproof WetLink 6.5 LC Penetrator** according to the BlueRobotics guide. It can be found here: *[WetLink Installation Guide from Blue Robotics](https://bluerobotics.com/learn/wetlink-penetrator-installation-guide/)*
+
+1. **Identify the different cables** from the Sonar 3D-15. Make sure to correctly identify the different white signal cables. Differentiate between white/green *(RX+)* and white/orange *(TX+)*.
+
+   | Sonar Cable Type | Sonar Cable Color |
+   | ---------------- | ----------------- |
+   | DC-              | Black             |
+   | DC+              | Red               |
+   | RX+              | Green/White       |
+   | RX-              | Green             |
+   | TX+              | Orange/White      |
+   | TX-              | Orange            |
+
+1. **Solder the spade connectors** onto the black and red power cables.
+
+1. **Terminate a JST 4-pin connector** to the four remaining cables. The order is:
+
+   | Pin Order | Wire Color   | Sonar Cable Type |
+   | --------- | ------------ | ---------------- |
+   | 1         | Green/White  | RX+              |
+   | 2         | Orange/White | TX+              |
+   | 3         | Green        | RX-              |
+   | 4         | Orange       | TX-              |
+
+   Make the cables from the Sonar 3D-15 look similar to the following:
+
+1. **Install the WetLink Penetrator into the end cap** of the watertight enclosure. See the *Installing The Penetrator* chapter on Blue Robotics' DVL installation guide for proper penetrator installation: [DVL Installation Guide for BlueROV2](https://bluerobotics.com/learn/dvl-a50-integration/#installing-the-penetrator).
+
+1. **Connect the JST connector** to the Ethernet Switch board on the BlueROV2. Use port 2, 3, or 4 for the JST connector, as port 5 and 1 are occupied.
+
+1. **Connect the power spade connectors** of the Sonar 3D-15 cables to the power terminal blocks on the BlueROV2. Connect the black power wire to an available space on the terminal block with the other black wires. Connect the red power wire to and available space on the terminal block with the other red wires.
+
+1. **Seal and waterproof** the connection and BlueROV2 by closing end cap of the watertight enclosure properly.
+
+______________________________________________________________________
+
+## 2. Mount the Sonar
+
+Proper mounting is critical for accurate sonar performance.
+
+### Recommended Mounting Procedure
+
+1. **Prepare the Mount** If you haven't already, print or machine the mount.
+
+   - [Download 3D step file](https://docs.waterlinked.com/sonar-3d/stp_files/sonar_mount_1.stp)
+
+   **Note**
+
+   Choose a material (like PETG or ABS) that can withstand the marine environment.
+
+1. **Attach Sonar to Mount** Secure the Sonar 3D-15 to the mount using **4x M4 screws**.
+
+   - Length = `5.0mm + Mount Thickness` (e.g., 8mm screws for a 3mm mount).
+
+   **Warning**
+
+   **Do not use screws that are too long.** They will penetrate the casing and permanently damage the sonar electronics.
+
+1. **Attach Assembly to ROV** Mount the assembly to the **BlueROV2 Roof Rack**, preferably at the **front** to ensure a clear field of view.
+
+   - Use **4x M4 screws, nuts, and washers**.
+
+______________________________________________________________________
+
+## 3. Configure Software & Network
+
+### Step 1: Prepare the ROV
+
+Power on the BlueROV2 and ensure it is connected to your computer.
+
+- Follow the [BlueROV2 Software Setup](https://bluerobotics.com/learn/bluerov2-software-setup/) if needed.
+- **Verify**: The Sonar 3D-15 should show a **green light**, indicating it is powered.
+
+### Step 2: Install BlueOS Extension (Recommended)
+
+The easiest way to connect is using the **Sonar 3D-15 extension**.
+
+1. Open the [BlueOS extension manager](https://blueos.cloud/docs/latest/usage/advanced/#extensions-manager).
+1. Search for and install **Sonar 3D-15 extension**.
+1. Click the extension to open it. It will automatically detect the Sonar IP. Take note of the IP address displayed at the top of this screen as you will require this for Step 3 below
+
+### Step 3: Configure Cockpit
+
+We recommend using **Cockpit** for the best experience.
+
+1. Open Cockpit and click the **collapse handle** on the left.
+1. Click **Edit Interface**.
+1. Drag an **IFrame** box onto your layout.
+1. Click the **settings icon** for the IFrame.
+1. **Enter the Sonar IP Address**:
+   - Use the IP address displayed in the Extension (Step 2), e.g., `http://192.168.2.172`.
+   - Press **Enter**.
+
+### Step 4: Deploy & Validate
+
+1. **Submerge**: Place the ROV in water.
+
+1. **Enable Acoustics**: In the Sonar GUI (now visible in Cockpit), click the green **"Enable Acoustics"** button.
+
+   **Warning**
+
+   **Never enable acoustics in air.** Only enable when submerged to prevent overheating.
+
+**Success!** You are now ready to use the Sonar 3D-15.
+
+______________________________________________________________________
+
+## Troubleshooting & Advanced
+
+**How to find the IP Address Manually**
+
+If the extension does not work, you can find the IP manually.
+
+1. **Identify your computer's IP** on the BlueROV network (`ip a` on Linux, `ipconfig` on Windows).
+1. **Scan the network** using `nmap`: `sh nmap -sn 192.168.2.*` *(Adjust the subnet to match your BlueROV network)*
+1. **Try recognized IPs** in a browser until the Sonar GUI loads.
+   - Common subnets: `192.168.2.x`
+   - Fallback IP: `192.168.194.96` See [quickstart](https://docs.waterlinked.com/sonar-3d/sonar-3d-15-quickstart/index.md) for details.
+
+---
+
+Product: Sonar 3D-15
+Page: https://docs.waterlinked.com/sonar-3d/sonar-3d-15-faq/
+
+# Sonar 3D-15 FAQ
+
+Below are some frequently asked questions about the Sonar 3D-15. Click on a question in the table of content to the right or simply scroll down to read the FAQ's.
+
+______________________________________________________________________
+
+## 1. What is the maximum depth rating of the Sonar 3D-15?
+
+The Sonar 3D-15 is rated for depths up to 300 m, ensuring reliable performance in a wide range of underwater environments.
+
+______________________________________________________________________
+
+## 2. What kind of power supply is recommended?
+
+We recommend using a power supply capable of delivering 60 W peak (surge) at 10–30 V. For optimal performance, a 20 V or higher supply is preferred.
+
+The power supply should also be clean. Electrical noise from a noisy power supply or DC-DC converter can reduce the performance of the sonar. The same applies to the equipment the sonar connects to over Ethernet, such as a switch, computer or media converter. Noise from that equipment's power supply can reach the sonar through the Ethernet cable. See [Wiring Sonar 3D-15](https://docs.waterlinked.com/sonar-3d/sonar-3d-15-electrical/index.md).
+
+______________________________________________________________________
+
+## 3. Does the Sonar 3D-15 have a thermal shutdown mechanism?
+
+Yes. The Sonar 3D-15 includes an internal thermal shutdown to prevent damage to its electronics. You will receive a warning in both the GUI and the API if the internal temperature reaches 55 °C, indicating that the unit will shut down the acoustic at 60 °C if it continues to heat up. This will cause you to loose the sonar image.
+
+**Recommended action:**
+
+- Once you see the overheat warning (55 °C), check that the Sonar is in water or cooled in any other way.
+- If the temperature reaches 70 °C, the Sonar 3D-15 will shut down to prevent permanent damage and not restart before it reaches 65 °C again, and it must reach 55 °C before you will get the sonar image back.
+
+______________________________________________________________________
+
+## 4. What are the default network settings of the Sonar 3D-15?
+
+By default, the Sonar 3D-15 uses **DHCP** to request an address. If no DHCP server answers, it is always accessible on the fallback IP `192.168.194.96`. For a step-by-step guide to using the fallback IP, mDNS, or setting a static IP in the GUI, see [Sonar 3D-15 Networking](https://docs.waterlinked.com/sonar-3d/sonar-3d-15-networking/index.md).
+
+______________________________________________________________________
+
+## 5. Is any software installation required to operate the Sonar 3D-15?
+
+No, there is no software installation needed. Once connected and powered on, you can access the Sonar 3D-15’s built-in GUI through a standard web browser. This allows you to operate and configure the sonar without installing any additional software.
+
+______________________________________________________________________
+
+## 6. The performance is not as expected?
+
+If the performance is not as expected and you can not find a solution in this documentation, please create a [diagnostic log](https://docs.waterlinked.com/sonar-3d/sonar-3d-15-diagnostic-log/index.md) with your Sonar 3D-15 and submit a [support ticket](https://waterlinked.com/support) with the Sonar 3D diagnostic log file attached.
+
+______________________________________________________________________
+
+## 7. How should I maintain the Sonar 3D-15?
+
+After operating in seawater, brackish water, chlorinated pools, or any medium other than freshwater, rinse the unit thoroughly with fresh water to remove residues and salt deposits. Once dry, wipe the exterior with a clean, dry cloth. Avoid solvents or abrasive cleaners.
+
+______________________________________________________________________
+
+## 8. What if I need a custom integration?
+
+For advanced integrations, you can use the Sonar 3D-15’s API to develop custom solutions. This requires some programming knowledge but enables control and automation of the Sonar 3D-15’s functionality from your custom system.
+
+---
+
+Product: Sonar 3D-15
+Page: https://docs.waterlinked.com/sonar-3d/sonar-3d-15-diagnostic-log/
+
+# How to take a Diagnostic Log
+
+A diagnostic log is one of the most important tools we have for helping you. It allows us to:
+
+- Check the health and performance of the sonar.
+- Analyse the acoustic environment the sonar is operating in.
+- Identify issues related to noise, reflections, and installation.
+
+Submerge the Sonar 3D-15 in water and make sure the front of the Sonar 3D-15 is ideally 0.5m - 2m away from any wall or solid object.
+
+You can acquire this in the **UI > Settings > "Go to sonar config" Button > "Diagnostics" Tab > Diagnostic Log**.
+
+---
+
+Product: Sonar 3D-15
+Page: https://docs.waterlinked.com/sonar-3d/sonar-3d-15-resources/
+
+# Resources for the Sonar 3D-15
+
+## Sonar 3D-15 Shop Page Resources
+
+Here you can find the Datasheet, 3D Model (.step) and Certificate of Origin
+
+[Shop Page](https://www.waterlinked.com/shop/wl-21045-2-sonar-3d-15-689#Downloads-%2F-Resources)
+
+---
+
+Product: Sonar 3D-15
+Page: https://docs.waterlinked.com/sonar-3d/sonar-3d-15-software-changelog/
+
+# Software Versions
+
+## v1.8.1 (2026-09)
+
+- Internal improvements
+
+## v1.8.0 (2026-06)
+
+- Add option to enable raw IMU output
+
+## v1.7.1 (2026-05)
+
+- Added an integration API for NTP configuration and status to provide tighter time synchronisation
+  - Users with a NTP configuration from prior versions must apply this configuration again
+- Improve NTP status feedback in GUI
+- Fix LED not blinking in thermal shutdown
+- Fix source IP of UDP multicast packets in integration API
+- Improve Ethernet stability
+
+## v1.7.0 (2026-02)
+
+- Introduce high-frequency 2.4 MHz mode
+- Add estimation of speed of sound based on temperature and salinity
+- Improve accuracy of image timestamp
+- Rework of status API:
+  - Add "systems_check" status
+  - Remove "calibration" status
+  - Replace "severity" with "status": "ok", "warning" or "error"
+- Move changelog to docs.waterlinked.com
+
+## v1.6.0 (2025-11)
+
+- Improve imaging performance
+- Add dedicated diagnostic page with improved functionality
+- Add compression of image packets (RIP2 protocol)
+- Change time to automatically be set from user's time
+- Change protocol from WebRTC to websocket for Web GUI
+
+## v1.5.1 (2025-07)
+
+- Improve Sonar imaging
+- Add activity LED
+- Reduce boot time by several seconds
+
+## v1.5.0 (2025-06)
+
+- Add support for UDP unicast
+- Add support for UDP disable
+
+## v1.4.0 (2025-05)
+
+- Add recording functionality
+- Add range adjustment
+- Add diagnostic functionality
+- Improve strength image
+- Fix integration API not working with the fallback IP address
+- Fix time setting fails when no NTP server is available
+- Fix issue that causes Ethernet connectivity problems with certain switches
+
+## v1.3.0 (2025-04)
+
+- Replace gain slider with automatic gain control
+- Improve user feedback when saving speed of sound
+
+## v1.2.2 (2025-04)
+
+- Improve Sonar imaging stability
+- Improve 2D image view
+- Add light theme to GUI
+
+## v1.2.1 (2025-03)
+
+- Improve Sonar imaging
+- Add slider to adjust gain in GUI
+- Fix LED not working
+- Reduce boot time by several seconds
+
+## v1.2.0 (2025-03)
+
+- Improve Sonar imaging
+- Improve performance in GUI
+- Add option to restart the Sonar
+- Improve feedback on integration API status
+- Fix bug causing wrong timestamps in integration API
+
+## v1.1.0 (2025-02)
+
+- Improve visual performance and update rate
+- Add display of warnings and errors
+- Add customer API output (multicast)
+- Add temperature shutdown
+- Add speed of sound configuration
+- Add change log
+
+## v1.0.0 (2025-01)
+
+- Initial release
