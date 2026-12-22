@@ -32,6 +32,11 @@ uv run mkdocs serve  # Allow you to view the changes in your browser
 ```
 * Fire up your browser and go to localhost:8000
 
+Always start the tools with `uv run`. It installs what `uv.lock` lists before it starts the
+tool, so a new plugin or version never has to be installed by hand. If you use
+[direnv](https://direnv.net), the `.envrc` file does the same when you enter the folder, and
+plain `mkdocs serve` works. Run `direnv allow` once to accept the file.
+
 > **Note:** `mkdocs serve` and `mkdocs build` do *not* generate the PDF manuals, because that
 > takes a few minutes and needs Chromium. The "Download PDF" buttons therefore point to files
 > that do not exist until you have built them once. To build and serve the complete site,
