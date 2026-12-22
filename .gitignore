@@ -2,6 +2,9 @@ site/
 venv/
 .venv/
 
+# Python bytecode, written when mkdocs loads scripts/llms_txt.py
+__pycache__/
+
 # PDF generated markdown
 *.pdf
 
