@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://docs.waterlinked.com/sitemap.xml
+
+# AI tools: a text index of this documentation is at https://docs.waterlinked.com/llms.txt

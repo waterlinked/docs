@@ -13,5 +13,6 @@ dependencies = [
     "playwright==1.63.0",
     "pillow==12.0.0",
     "pypdf==6.19.0",
+    "mkdocs-llmstxt==0.5.1",
 ]
 

@@ -89,7 +89,7 @@ Sentences TS, BI, and BD are filled with relevant numbers. All other sentences a
 | ±EEEEEEEE.EE | East distance in meters. | Always 0 |
 | ±NNNNNNNN.NN | North distance in meters. | Always 0 |
 | ±UUUUUUUU.UU | Upward distance in meters. | Always 0 |
-| DDDD.DD | Range to bottom in meters | Current altitude |
+| DDDD.DD | Range to bottom in meters | Current altitude, along the Z axis of the DVL. Not compensated for roll and pitch, see [Axes](axes.md#mounting-offset-in-pitch-and-roll). |
 | TTT.TT | Time since last good velocity estimate in seconds. | Always 0 |
 
 #### Bottom track, ship referenced distance data (BS)

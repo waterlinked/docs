@@ -4,7 +4,7 @@ Range mode configuration can instruct the DVL to search for bottom lock in a lim
 
 ## Model applicability
 
-The range-mode concept applies to all DVLs. The table below documents the currently published A50/A125 range modes.
+The range-mode concept applies to all DVLs. The tables below list the range modes for the DVL A50/A125 and the DVL A100/A250.
 
 The same configuration parameter can also enable [water tracking](water-tracking.md).
 

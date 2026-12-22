@@ -1,6 +1,21 @@
 {#- Adds the "Download PDF" button (overrides/partials/pdf-download.html) to every page. -#}
 {% extends "base.html" %}
 
+{#-
+  Page title for the browser tab and for search engines. Many pages have the same nav title
+  (Overview, FAQ, API), so the product (the top-level nav section) is added:
+  "FAQ - DVL - Water Linked Documentation".
+-#}
+{% block htmltitle %}
+  {% if page and page.ancestors %}
+    {% set product = (page.ancestors | last).title %}
+    {% set name = page.meta.title if page.meta and page.meta.title else page.title | striptags %}
+    <title>{{ name }}{% if product not in name %} - {{ product }}{% endif %} - {{ config.site_name }}</title>
+  {% else %}
+    {{ super() }}
+  {% endif %}
+{% endblock %}
+
 {% block content %}
   {% if not page.is_homepage %}{% include "partials/pdf-download.html" %}{% endif %}
   {{ super() }}
