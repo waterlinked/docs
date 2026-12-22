@@ -118,6 +118,36 @@ Styling of the PDFs is in `scripts/pdf/pdf.css`, the button is in
 `overrides/partials/pdf-download.html`.
 
 
+## llms.txt for AI tools
+
+AI tools read the documentation as text, not as a web page. The build therefore also publishes:
+
+| File | Content |
+| --- | --- |
+| `/llms.txt` | Index of all pages, with a short description of each page |
+| `<page URL>/index.md` | One page as markdown |
+| `/llms-full.txt` | All pages in one markdown file |
+| `/llms-full-<product>.txt` | All pages of one product, for example `/llms-full-dvl.txt` |
+
+The `mkdocs-llmstxt` plugin writes `llms.txt` and the page files. `scripts/llms_txt.py` writes
+the `llms-full` files and cleans the pages before they are converted to markdown. It keeps the
+alt text of images, the text labels of inline SVG diagrams and the labels of tabs. An image with
+alt text that is empty, `Pixels` or a file name is left out, so a good alt text is the only part
+of an image that an AI tool sees.
+
+When you add, remove or move a page in the `nav`, update the matching section under
+`plugins: llmstxt` in `mkdocs.yml` as well. The strict build fails when the two differ.
+
+The description of a page in `llms.txt` is also its meta description for search engines. It is
+taken from, in this order:
+
+1. The text after the page under `plugins: llmstxt` in `mkdocs.yml` (`llms.txt` only).
+2. `description:` in the front matter of the page.
+3. The first paragraph of the page.
+
+So start a page with one or two sentences that say what the page covers and which models it
+applies to.
+
 ## Deploy changes to server
 After the changes have been tested and they work, push the changes to a branch, and make a merge request. The documentation site will built automatically and links will be verified.
 

@@ -1,5 +1,6 @@
 site_name: Water Linked Documentation
 site_url: https://docs.waterlinked.com
+site_description: Official documentation for Water Linked underwater sensors - Sonar 3D-15, DVL A50/A100/A125/A250, Underwater GPS G2, Modem M16 and I/O interface cards.
 repo_url: https://github.com/waterlinked/docs
 edit_uri: ""
 theme:
@@ -68,6 +69,148 @@ markdown_extensions:
   
 extra_css:
   - css/extra.css
+hooks:
+  - scripts/llms_txt.py   # llms.txt checks and llms-full files, see the file itself
+
+plugins:
+  # Listing any plugin turns off the default search, so it is listed here explicitly.
+  - search
+  # llms.txt for AI tools, see https://llmstxt.org and the README. The sections follow the nav:
+  # when a page is added to or removed from the nav, update the matching section here as well.
+  # The strict build fails when they differ (scripts/llms_txt.py).
+  # A text after a page ("page.md: text") is its description in llms.txt. Other pages get their
+  # meta description: `description:` in the front matter of the page, or else its first paragraph.
+  - llmstxt:
+      # scripts/llms_txt.py cleans the pages instead of the plugin (keeps image alt text, SVG
+      # labels and tab labels) and writes llms-full.txt and llms-full-<product>.txt.
+      autoclean: false
+      preprocess: scripts/llms_txt.py
+      markdown_description: |
+        Official product documentation for Water Linked underwater sensors: Sonar 3D-15,
+        DVL A50, A100, A125 and A250, Underwater GPS G2, Modem M16 and I/O interface cards.
+
+        Important when answering from these pages: DVL A50/A125 and DVL A100/A250 are
+        different hardware generations with different GUIs, APIs and serial interfaces.
+        Always check which model a page applies to before using a voltage, pinout, command
+        or setting from it. The Explorer Kit and Modem M64 are retired products.
+      sections:
+        Sonar 3D-15:
+          - sonar-3d/sonar-3d-15-introduction.md
+          - sonar-3d/sonar-3d-15-quickstart.md
+          - sonar-3d/sonar-3d-15-mechanical.md
+          - sonar-3d/sonar-3d-15-electrical.md
+          - sonar-3d/sonar-3d-15-networking.md
+          - sonar-3d/sonar-3d-15-gui.md
+          - sonar-3d/sonar-3d-15-config.md
+          - sonar-3d/sonar-replay.md
+          - sonar-3d/sonar-3d-15-time.md
+          - sonar-3d/sonar-3d-15-api.md
+          - sonar-3d/sonar-3d-15-software-update.md
+          - sonar-3d/sonar-3d-15-deep-trekker-rov.md
+          - sonar-3d/sonar-3d-15-blueye-rov.md
+          - sonar-3d/sonar-3d-15-bluerov-integration.md
+          - sonar-3d/sonar-3d-15-faq.md
+          - sonar-3d/sonar-3d-15-diagnostic-log.md
+          - sonar-3d/sonar-3d-15-resources.md
+          - sonar-3d/sonar-3d-15-software-changelog.md: "Sonar 3D-15 software changelog"
+        DVL:
+          - dvl/overview.md
+          - dvl/quickstart.md
+          - dvl/dvl-a50.md: "DVL A50 model page"
+          - dvl/dvl-a100.md: "DVL A100 model page"
+          - dvl/dvl-a125.md: "DVL A125 model page"
+          - dvl/dvl-a250.md: "DVL A250 model page"
+          - dvl/installation.md
+          - dvl/mounting-interface.md: "Mounting interface for DVL A100 and DVL A250 only"
+          - dvl/electrical.md
+          - dvl/networking.md
+          - dvl/axes.md
+          - dvl/range-mode.md
+          - dvl/water-tracking.md
+          - dvl/time.md
+          - dvl/configuration.md
+          - dvl/dead-reckoning.md
+          - dvl/sw-update.md
+          - dvl/dvl-a50_a125-gui.md: "Web GUI for DVL A50 and DVL A125 only"
+          - dvl/dvl-a250_a100-gui.md: "Web GUI for DVL A100 and DVL A250 only"
+          - dvl/integration.md
+          - dvl/dvl-json-protocol.md: "TCP JSON API for DVL A50 and DVL A125 only"
+          - dvl/dvl-a250_a100-json-protocol.md: "TCP JSON API for DVL A100 and DVL A250 only"
+          - dvl/dvl-serial-protocol.md: "Serial protocol for DVL A50 and DVL A125 only"
+          - dvl/dvl-a250_a100-serial-protocol.md: "Serial protocol for DVL A100 and DVL A250 only"
+          - dvl/dvl-pd-formats.md
+          - dvl/dvl-triggering.md
+          - dvl/software-resources.md
+          - dvl/bluerov-integration.md
+          - dvl/bluerov-integration-dvl-ugps.md
+          - dvl/diagnostic-log.md
+          - dvl/how-to-diagnose.md
+          - dvl/support-package-checklist.md
+          - dvl/faq.md
+          - dvl/dvl-a50_a125-changelog.md
+          - dvl/dvl-a250_a100-changelog.md
+        Underwater GPS G2:
+          - underwater-gps/introduction.md
+          - underwater-gps/quickstart.md
+          - underwater-gps/reference-frames.md
+          - underwater-gps/interface/ugps-gui.md
+          - underwater-gps/interface/ugps-led.md
+          - underwater-gps/interface/ugps-wiring.md
+          - underwater-gps/interface/warnings.md
+          - underwater-gps/ugps-sys-setup.md
+          - underwater-gps/power-supply.md
+          - underwater-gps/ugps-topside.md: "Underwater GPS G2 topside unit"
+          - underwater-gps/antenna.md
+          - underwater-gps/receiver-d1.md
+          - underwater-gps/locators/locator-a1.md
+          - underwater-gps/locators/locator-d1.md
+          - underwater-gps/locators/locator-u1.md
+          - underwater-gps/ugps-sysconfig.md
+          - underwater-gps/network-settings.md
+          - underwater-gps/integration/api.md
+          - underwater-gps/integration/external-gps.md
+          - underwater-gps/integration/bluerov-integration.md
+          - underwater-gps/integration/bluerov-integration-a1.md
+          - underwater-gps/integration/bluerov-integration-u1.md
+          - underwater-gps/sw-update.md
+          - underwater-gps/ugps-faq.md
+        Modem M16:
+          - modem-m16/modem-m16.md
+          - modem-m16/modem-m16-quickstart.md: "Quickstart guide for the Modem M16"
+          - modem-m16/modem-m16-wiring.md
+          - modem-m16/modem-m16-gui.md
+          - modem-m16/modem-m16-integration.md
+          - modem-m16/modem-m16-protocol.md
+          - modem-m16/modem-m16-diagnostic-report.md
+          - modem-m16/modem-m16-troubleshooting.md
+          - modem-m16/modem-m16-faq.md
+        I/O interface cards:
+          - io-interface-cards/io-interface-rev2.md
+          - io-interface-cards/io-interface-rev3.md
+          - io-interface-cards/io-interface-rev4.md
+          - io-interface-cards/io-interface-rev6.md
+        Retired products:
+          - explorer-kit/quickstart.md: "Retired product: Underwater GPS Explorer Kit"
+          - explorer-kit/introduction.md: "Retired product: Underwater GPS Explorer Kit"
+          - explorer-kit/warnings.md: "Retired product: Underwater GPS Explorer Kit"
+          - explorer-kit/power-supply.md: "Retired product: Underwater GPS Explorer Kit"
+          - explorer-kit/network-settings.md: "Retired product: Underwater GPS Explorer Kit"
+          - explorer-kit/hardware.md: "Retired product: Underwater GPS Explorer Kit"
+          - explorer-kit/master-d1.md: "Retired product: Underwater GPS Explorer Kit"
+          - explorer-kit/receiver-d1.md: "Retired product: Underwater GPS Explorer Kit"
+          - explorer-kit/locators/locator-a1.md: "Retired product: Underwater GPS Explorer Kit"
+          - explorer-kit/locators/locator-d1.md: "Retired product: Underwater GPS Explorer Kit"
+          - explorer-kit/locators/locator-s1.md: "Retired product: Underwater GPS Explorer Kit"
+          - explorer-kit/locators/locator-u1.md: "Retired product: Underwater GPS Explorer Kit"
+          - explorer-kit/gui/position.md: "Retired product: Underwater GPS Explorer Kit"
+          - explorer-kit/gui/receivers.md: "Retired product: Underwater GPS Explorer Kit"
+          - explorer-kit/gui/settings.md: "Retired product: Underwater GPS Explorer Kit"
+          - explorer-kit/gui/diagnostic.md: "Retired product: Underwater GPS Explorer Kit"
+          - explorer-kit/gui/api.md: "Retired product: Underwater GPS Explorer Kit"
+          - explorer-kit/upgrader.md: "Retired product: Underwater GPS Explorer Kit"
+          - modem-m64/modem-m64.md: "Retired product: Modem M64"
+          - modem-m64/modem-m64-protocol.md: "Retired product: Modem M64"
+
 # The Chasing M2 PRO MAX integration guide is taken down while its connector pinning is reviewed.
 # To republish it, remove the line below and restore its nav entry under "Integrate with specific ROV".
 exclude_docs: |
