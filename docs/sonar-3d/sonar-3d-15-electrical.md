@@ -1,6 +1,11 @@
+---
+search:
+  boost: 2
+---
+
 # Wiring Sonar 3D-15
 
-The tables below shows the pinning of the Sonar 3D-15 interface.
+The table below shows the wiring and pinout of the Sonar 3D-15 interface.
 
 | Interface         | Color         |
 | :-----------------| :-------------|

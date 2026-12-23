@@ -1,3 +1,8 @@
+---
+search:
+  boost: 0.5
+---
+
 ##  I/O interface
 
 The I/O Interface provides a simple means of connection to Water Linked products. It provides magnetics for the ethernet connection and utilizes the Molex Micro-Fit 3.0 power connector (Part number: 436500204) which is standard for Water Linked products. Female connectors is listed under [Mates with Part(s)](https://www.molex.com/en-us/products/part-detail/436500204#mates-with-use-with) 

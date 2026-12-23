@@ -1,3 +1,8 @@
+---
+search:
+  boost: 2
+---
+
 # Underwater GPS FAQ
 
 Below are some frequently asked questions about the Underwater GPS. Click on a question in the table of content to the right or simply scroll down to read the FAQ's. 

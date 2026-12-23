@@ -1,3 +1,8 @@
+---
+search:
+  boost: 0.5
+---
+
 # DVL A50/A125 changelog
 
 This page applies to DVL A50 and DVL A125.

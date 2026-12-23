@@ -1,3 +1,8 @@
+---
+search:
+  boost: 0.3
+---
+
 ## Modem-M64 serial protocol
 
 This document describes the Water Linked Underwater Modem Link Layer protocol.

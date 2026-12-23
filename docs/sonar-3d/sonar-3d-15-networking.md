@@ -1,3 +1,8 @@
+---
+search:
+  boost: 2
+---
+
 # Networking Sonar 3D-15
 
 The Sonar 3D-15 has several services available over ethernet:
