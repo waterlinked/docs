@@ -77,6 +77,7 @@ Practical checks:
 
 * Compare signal quality with thrusters or motors off and on.
 * Check for electrical noise: power the DVL from a battery and connect it directly to a laptop running on battery. If the noise is gone, connect the other equipment back one item at a time, including the Ethernet switch and its power supply, to find the source. See [Grounding, power, and cable considerations](installation.md#grounding-power-and-cable-considerations).
+* If the noise comes from the power system of the vehicle, for example when the thrusters run, see [Common-mode choke for noisy vehicles](electrical.md#common-mode-choke).
 * Test away from tank walls, dock structures, or polished metal surfaces.
 * Check whether transducer distances are stable and similar in a flat test area.
 * Collect a diagnostic log while the issue is present.
