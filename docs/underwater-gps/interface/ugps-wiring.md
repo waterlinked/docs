@@ -5,8 +5,8 @@ search:
 
 # UGPS Wiring
 
-The UGPS system consistes of several hardware units.
-For wiring details on each unit, see Hardware setup/Components/
+The UGPS system consists of several hardware units.
+For the wiring and pinout of each unit, see Hardware setup/Components/
 
 [Power supply](../power-supply.md) </br>
 [Topside](../ugps-topside.md) </br >

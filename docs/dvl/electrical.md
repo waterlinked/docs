@@ -5,7 +5,7 @@ search:
 
 # Electrical connection
 
-This page covers electrical connection, LED signals, wiring, shielding, and serial interface for all DVLs.
+This page covers the electrical connection for all DVLs: LED signals, wiring and pinout, power, cable shielding, and the serial interface.
 
 !!! tip "First-time setup"
     New to the DVL? The [Quickstart](quickstart.md) covers the full setup path (mount, wire, connect, open the web GUI). This page is the detailed wiring reference; to get on the network afterwards, see [Network setup](networking.md).
@@ -25,7 +25,7 @@ Most wiring is common across the DVL models. The serial electrical interface dif
 | <span class="swatch swatch-round c-ledon"></span> <span class="swatch swatch-round c-ledon"></span> <span class="swatch swatch-round c-ledon"></span> <span class="swatch swatch-round c-ledoff"></span> | **Flashing green light** (mostly on, slow) | DVL has bottom lock. |
 | <span class="swatch swatch-round c-ledon"></span> <span class="swatch swatch-round c-ledoff"></span> <span class="swatch swatch-round c-ledon"></span> <span class="swatch swatch-round c-ledoff"></span> | **Flashing green light** (fast) | DVL is in [thermal shutdown](how-to-diagnose.md#thermal-shutdown). |
 
-## Wiring interface
+## Wiring and pinout { #wiring-interface }
 
 All DVL models use the same wire colors. The serial TX and RX wires carry a different electrical interface depending on the model. The last column gives the pin number on the Seacon MC8M connector, for the models where that option is available.
 
@@ -171,6 +171,8 @@ We recommend connecting the shield to the **chassis ground** of the ROV or AUV i
 Ground the shield at one end only to avoid ground loops, unless your system design requires grounding at both ends.
 
 ## Terminal / serial interface
+
+All DVL models use the same serial settings: baud rate (baudrate) 115200, 8N1 and no flow control. The electrical interface differs between the models.
 
 ### DVL A50 and DVL A125 serial interface { #dvl-a50-and-dvl-a125-serial-interface }
 
