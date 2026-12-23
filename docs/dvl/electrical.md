@@ -143,6 +143,78 @@ The pin numbers of the Seacon MC8M connector are in the last column of the [wiri
 !!! note "Electrical noise from connected equipment"
     A clean power supply for the DVL is not always enough. If the DVL's Ethernet is connected to a switch, computer or media converter with a noisy power supply or DC-DC converter, that noise can reach the DVL through the Ethernet cable. Power the connected equipment from a clean supply too.
 
+## Common-mode choke for noisy vehicles (optional) { #common-mode-choke }
+
+!!! tip "Not required, but it can help on a noisy vehicle"
+    A common-mode choke is an optional filter for the power wires of the DVL cable. Consider it only when the power system of the vehicle disturbs the DVL. Not every installation needs it.
+
+**Symptom:** the noise level of the DVL rises when the thrusters run, and the range gets shorter. To check, compare the `nsd` value of each transducer with the thrusters off and on. `nsd` is in the transducer reports of the TCP JSON API ([A50/A125](dvl-json-protocol.md), [A100/A250](dvl-a250_a100-json-protocol.md)) and the serial protocol ([A50/A125](dvl-serial-protocol.md), [A100/A250](dvl-a250_a100-serial-protocol.md)). It is a negative number in dBm, and a value closer to zero means more noise.
+
+**Cause:** electronic speed controllers (ESCs) and other switching power electronics create noise at multiples of their switching frequency. An ESC that switches at 20–30 kHz can therefore create noise in the frequency band the DVL listens to. This noise can travel to the DVL as common-mode noise, which means that it is the same on the positive and the negative power wire.
+
+**Fix:** first [find the source of the noise](how-to-diagnose.md#weak-signal-or-noisy-measurements), use a [clean power supply](#power-specifications) and [connect the shield](#connecting-the-shield). If noise from the vehicle still reaches the DVL through the power wires, fit a common-mode choke in series with them.
+
+**Where to place it:** at the vehicle end of the DVL cable, close to the source of the noise. In our test, the same choke at the DVL end had little effect.
+
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 290" fill="currentColor" font-size="12" style="max-width: 680px;" role="img" aria-label="Wiring sketch: a common-mode choke at the vehicle end of the DVL cable. The red positive wire goes through one winding and the black negative wire through the other. The Ethernet and serial wires go past the choke.">
+  <text x="20" y="24" font-size="14" font-weight="bold">Common-mode choke at the vehicle end of the DVL cable</text>
+  <text x="20" y="42" font-size="11" opacity="0.75">Only the two power wires go through the choke. Not to scale.</text>
+  <rect x="20" y="60" width="350" height="190" rx="8" fill="currentColor" fill-opacity="0.05" stroke="currentColor" stroke-width="1.4" stroke-dasharray="6 4"/>
+  <text x="32" y="80" font-weight="bold">Vehicle (ROV/AUV)</text>
+  <rect x="36" y="96" width="112" height="76" rx="5" fill="currentColor" fill-opacity="0.10" stroke="currentColor" stroke-width="1.4"/>
+  <text x="92" y="126" text-anchor="middle">Power supply</text>
+  <text x="92" y="143" text-anchor="middle" font-size="11">10–30 Vdc</text>
+  <rect x="36" y="194" width="112" height="40" rx="5" fill="currentColor" fill-opacity="0.10" stroke="currentColor" stroke-width="1.4"/>
+  <text x="92" y="218" text-anchor="middle">Computer</text>
+  <rect x="222" y="92" width="96" height="84" rx="5" fill="none" stroke="currentColor" stroke-width="1.8"/>
+  <text x="270" y="84" text-anchor="middle" font-weight="bold">Choke</text>
+  <g fill="none" stroke="#d32f2f" stroke-width="2.6">
+    <path d="M148,114 H238 a8,8 0 0 0 16,0 a8,8 0 0 0 16,0 a8,8 0 0 0 16,0 a8,8 0 0 0 16,0 H560"/>
+  </g>
+  <g fill="none" stroke="currentColor" stroke-width="2.6">
+    <path d="M148,154 H238 a8,8 0 0 1 16,0 a8,8 0 0 1 16,0 a8,8 0 0 1 16,0 a8,8 0 0 1 16,0 H560"/>
+  </g>
+  <line x1="238" y1="132" x2="302" y2="132" stroke="currentColor" stroke-width="1.4"/>
+  <line x1="238" y1="136" x2="302" y2="136" stroke="currentColor" stroke-width="1.4"/>
+  <circle cx="231" cy="122" r="2.8"/>
+  <circle cx="231" cy="146" r="2.8"/>
+  <line x1="148" y1="214" x2="560" y2="214" stroke="currentColor" stroke-width="2" stroke-dasharray="7 4"/>
+  <text x="465" y="106" text-anchor="middle" font-size="11">Red, positive</text>
+  <text x="465" y="146" text-anchor="middle" font-size="11">Black, negative</text>
+  <text x="465" y="206" text-anchor="middle" font-size="11">Ethernet and serial</text>
+  <rect x="560" y="92" width="100" height="142" rx="5" fill="currentColor" fill-opacity="0.10" stroke="currentColor" stroke-width="1.4"/>
+  <text x="610" y="168" text-anchor="middle" font-size="14" font-weight="bold">DVL</text>
+  <line x1="372" y1="250" x2="558" y2="250" stroke="currentColor" stroke-width="1"/>
+  <line x1="372" y1="245" x2="372" y2="255" stroke="currentColor" stroke-width="1"/>
+  <line x1="558" y1="245" x2="558" y2="255" stroke="currentColor" stroke-width="1"/>
+  <text x="465" y="268" text-anchor="middle" font-size="11">DVL cable</text>
+  <text x="20" y="276" font-size="11" opacity="0.75">Dots: the side of each winding that faces the power supply.</text>
+</svg>
+
+When you choose and fit the choke:
+
+* Use a choke with two windings. Lead the red wire through one winding and the black wire through the other, in the same direction (see the dots in the sketch).
+* Choose one with high common-mode attenuation around the [frequency of your DVL model](overview.md#dvl-comparison), not only at the switching frequency of the ESC. The datasheet of the choke normally shows this as a curve. Expect less reduction in the vehicle than the curve shows. We tested this on the DVL A250 (250 kHz), where chokes with much lower attenuation at that frequency had little or no effect.
+* Check the rated current. It must cover the power-on surge at your lowest supply voltage. At 10 V, the surge is 35 W / 10 V = 3.5 A for the DVL A50 and DVL A125, and 30 W / 10 V = 3.0 A for the DVL A100 and DVL A250. A higher supply voltage lowers the current.
+* The choke adds resistance. Check that the DVL still gets at least 10 V.
+* Protect the choke from water, for example inside the electronics housing of the vehicle.
+* If you use the serial interface, check that it still works with the choke fitted.
+
+**Which choke to use:** we have tested one choke, on the DVL A250. The chokes for the other models are theoretical suggestions, chosen from their datasheets.
+
+| DVL model | Frequency | Choke (Würth Elektronik) | Rated current | Attenuation at this frequency, from the datasheet curve | Basis |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **DVL A250** | 250 kHz | [7448040435](https://www.we-online.com/components/products/datasheet/7448040435.pdf) | 3.5 A | About 49 dB | **Tested:** about 12 dB lower average receiver noise with the thrusters at full power |
+| **DVL A125** | 420 kHz | [7448050530](https://www.we-online.com/components/products/datasheet/7448050530.pdf) | 5 A | About 48 dB | Theoretical, not tested |
+| **DVL A100** | 625 kHz | [7448050530](https://www.we-online.com/components/products/datasheet/7448050530.pdf) | 5 A | About 46 dB | Theoretical, not tested |
+| **DVL A50** | 1 MHz | [7448040515](https://www.we-online.com/components/products/datasheet/7448040515.pdf) | 5 A | About 45 dB | Theoretical, not tested |
+
+!!! warning "Theoretical means not tested"
+    We have not tested a choke with the DVL A50, DVL A100 or DVL A125. The suggested chokes have high common-mode attenuation at the frequency of the model, and their rated current covers its power-on surge at 10 V. We do not know how much they reduce the noise in a real vehicle. Compare the `nsd` values with and without the choke in your own installation.
+
+!!! note "What we measured with the DVL A250"
+    With the thrusters at full power, the choke lowered the average receiver noise by about 12 dB. We tested one DVL A250 on a battery-powered ROV in a fresh-water tank, with a Würth Elektronik 7448040435 choke (35 mH, rated 3.5 A) at the ROV end of the cable. The test measured noise, not range. The result can be different on other vehicles and other DVL models.
+
 ## Shielded cable information
 
 Shielded DVL cable helps protect the communication and power lines from external electromagnetic interference (EMI) and radio frequency interference (RFI). The DVL electronics are not internally connected to the shield; it is up to the user to decide whether and how to connect the shield.
