@@ -1,3 +1,8 @@
+---
+search:
+  boost: 0.3
+---
+
 # Network Settings
 
 At power-up, the Master-D1 reads the DIP-switch settings. The network mode depends on the GP0 and GP1 position.

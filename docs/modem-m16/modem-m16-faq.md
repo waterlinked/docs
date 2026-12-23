@@ -1,3 +1,8 @@
+---
+search:
+  boost: 2
+---
+
 # Modem M16 FAQ
 
 Below are some frequently asked questions about the Modem M16. Click on a question in the table of contents to the right or simply scroll down to read the FAQs.

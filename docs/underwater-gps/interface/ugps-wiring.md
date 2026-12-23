@@ -1,3 +1,8 @@
+---
+search:
+  boost: 2
+---
+
 # UGPS Wiring
 
 The UGPS system consistes of several hardware units.

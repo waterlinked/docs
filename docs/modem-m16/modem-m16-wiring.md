@@ -1,3 +1,8 @@
+---
+search:
+  boost: 2
+---
+
 # Wiring interface
 
 The tables below shows the pinning of the Modem-M16 interface. Depending on which type is used, the wires may have different colors. 

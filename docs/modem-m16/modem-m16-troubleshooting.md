@@ -1,3 +1,8 @@
+---
+search:
+  boost: 2
+---
+
 # Troubleshooting: no response from the modem
 
 Use this guide if the Modem M16 does not answer on the serial port, for example if you get no report, no reply to configuration commands, or nothing is received.

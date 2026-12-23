@@ -1,3 +1,8 @@
+---
+search:
+  boost: 2
+---
+
 # DVL A125
 
 [Buy DVL A125 here](https://waterlinked.com/product/dvl-a125/)

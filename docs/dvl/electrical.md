@@ -1,3 +1,8 @@
+---
+search:
+  boost: 2
+---
+
 # Electrical connection
 
 This page covers electrical connection, LED signals, wiring, shielding, and serial interface for all DVLs.

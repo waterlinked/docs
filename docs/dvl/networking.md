@@ -1,3 +1,8 @@
+---
+search:
+  boost: 2
+---
+
 # Network Setup
 
 The DVL has several services available over Ethernet:

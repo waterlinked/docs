@@ -1,3 +1,8 @@
+---
+search:
+  boost: 0.3
+---
+
 # Master-D1 Electronics
 
 ![master_components](../img/master_components.png)

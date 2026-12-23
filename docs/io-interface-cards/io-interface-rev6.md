@@ -1,3 +1,8 @@
+---
+search:
+  boost: 2
+---
+
 ##  I/O interface
 
 The I/O Interface provides a simple means of connection to Water Linked products. It provides power and connection interfaces for Water Linked sensors during development. 

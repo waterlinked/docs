@@ -1,3 +1,8 @@
+---
+search:
+  boost: 2
+---
+
 # FAQ
 
 This FAQ applies to DVL A50, DVL A100, DVL A125, and DVL A250 unless a question states otherwise.

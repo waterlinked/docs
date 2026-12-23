@@ -1,3 +1,8 @@
+---
+search:
+  boost: 0.3
+---
+
 # API
 
 The Underwater GPS system comes with an easy-to-use software HTTP API. Through the API you can, amongst other things:

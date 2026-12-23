@@ -1,3 +1,8 @@
+---
+search:
+  boost: 0.3
+---
+
 # Position view
 
 The Underwater GPS GUI is web based. Using your favorite web browser, go the IP address as defined [here](../network-settings.md). We currently support and recommend Chrome, Firefox and Safari.
