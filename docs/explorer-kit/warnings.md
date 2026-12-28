@@ -1,3 +1,8 @@
+---
+search:
+  boost: 0.3
+---
+
 # Warnings
 
 To avoid the risk of damage to the Underwater GPS, please read this user manual carefully before it is installed and used for the first time.

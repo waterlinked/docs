@@ -1,3 +1,8 @@
+---
+search:
+  boost: 0.5
+---
+
 # DVL A100/A250 changelog
 
 This page applies to DVL A100 and DVL A250.

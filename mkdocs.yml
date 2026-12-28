@@ -74,7 +74,15 @@ hooks:
 
 plugins:
   # Listing any plugin turns off the default search, so it is listed here explicitly.
-  - search
+  # The separator says where the search splits text into words. The default only splits on
+  # spaces and hyphens, so "A50/A125" was one word and a search for "A125" did not find it.
+  # This one also splits:
+  #   - on punctuation and underscores,
+  #   - on a slash that is followed by two or more letters or digits, which keeps "I/O" whole,
+  #   - on a dot that is not followed by a digit, which keeps "192.168.194.95" and "2.4.5" whole,
+  #   - before a capital letter inside a word, so "ImuBatch" is also found as "imu batch".
+  - search:
+      separator: '[\s\-_,:;!?=\[\]()"`'']+|/(?=\w\w)|\.(?!\d)|&[lg]t;|(?!\b)(?=[A-Z][a-z])'
   # llms.txt for AI tools, see https://llmstxt.org and the README. The sections follow the nav:
   # when a page is added to or removed from the nav, update the matching section here as well.
   # The strict build fails when they differ (scripts/llms_txt.py).

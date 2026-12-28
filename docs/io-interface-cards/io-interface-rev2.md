@@ -1,3 +1,8 @@
+---
+search:
+  boost: 0.5
+---
+
 ### Revision 2
 
 ![I/O_Interface_rev2](../img/WL-31014-2_IO_Interface_connections.png)

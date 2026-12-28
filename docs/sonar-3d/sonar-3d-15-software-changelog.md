@@ -1,3 +1,8 @@
+---
+search:
+  boost: 0.5
+---
+
 # Software Versions
 
 ## v1.8.1 (2026-09)

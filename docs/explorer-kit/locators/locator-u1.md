@@ -1,3 +1,8 @@
+---
+search:
+  boost: 0.3
+---
+
 # Locator-U1
 
 [Buy Locator-U1 here!](https://waterlinked.com/product/locator-u1/)

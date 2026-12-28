@@ -1,3 +1,8 @@
+---
+search:
+  boost: 0.3
+---
+
 # Introduction
 
 The Underwater GPS Explorer Kit retired and no longer available for sale.

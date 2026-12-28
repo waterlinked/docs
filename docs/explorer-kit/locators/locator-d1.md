@@ -1,3 +1,8 @@
+---
+search:
+  boost: 0.3
+---
+
 # Locator-D1
 
 [Buy Locator-D1 here!](https://www.waterlinked.com/shop/underwater-gps-g2-locator-d1-118)

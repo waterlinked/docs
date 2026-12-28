@@ -1,3 +1,8 @@
+---
+search:
+  boost: 2
+---
+
 # How to diagnose
 
 This page applies to all our DVLs unless otherwise noted.

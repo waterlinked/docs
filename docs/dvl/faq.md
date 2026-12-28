@@ -1,3 +1,8 @@
+---
+search:
+  boost: 2
+---
+
 # FAQ
 
 This FAQ applies to DVL A50, DVL A100, DVL A125, and DVL A250 unless a question states otherwise.
@@ -33,7 +38,7 @@ See [Network setup](networking.md), [DVL electrical connection](electrical.md), 
 
 Applies to: all DVL models
 
-Common causes include insufficient power, poor cable or connector contact, thermal shutdown, and network configuration issues.
+When the DVL disconnects or drops out during operation, the common causes are insufficient power, poor cable or connector contact, thermal shutdown, and network configuration issues.
 
 Check [Network setup](networking.md), [DVL electrical connection](electrical.md), and [How to diagnose](how-to-diagnose.md).
 

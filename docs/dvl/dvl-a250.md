@@ -1,3 +1,8 @@
+---
+search:
+  boost: 2
+---
+
 # DVL A250
 
 The [DVL A250](https://www.waterlinked.com/shop/dvl-a250-1372) is the most capable DVL in the lineup, delivering long-range performance while maintaining a compact and efficient design.

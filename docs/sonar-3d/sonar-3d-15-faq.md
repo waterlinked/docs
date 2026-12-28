@@ -1,3 +1,8 @@
+---
+search:
+  boost: 2
+---
+
 # Sonar 3D-15 FAQ
 Below are some frequently asked questions about the Sonar 3D-15. Click on a question in the table of content to the right or simply scroll down to read the FAQ's. 
 

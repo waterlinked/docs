@@ -1,3 +1,8 @@
+---
+search:
+  boost: 2
+---
+
 # DVL A100
 
 The DVL A100 is a compact, high-accuracy Doppler Velocity Log for lightweight and integration-friendly platforms.

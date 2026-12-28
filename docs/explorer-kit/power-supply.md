@@ -1,3 +1,8 @@
+---
+search:
+  boost: 0.3
+---
+
 # Power supply
 
 ![power_cable](../img/power_cable.png)

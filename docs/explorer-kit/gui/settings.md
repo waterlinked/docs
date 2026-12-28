@@ -1,3 +1,8 @@
+---
+search:
+  boost: 0.3
+---
+
 # Settings
 
 ![settings](../../img/settings.png)

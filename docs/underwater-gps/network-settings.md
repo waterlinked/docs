@@ -1,3 +1,8 @@
+---
+search:
+  boost: 2
+---
+
 # Network Settings
 The Underwater GPS GUI is web based, and can be accessed using your favorite web browser. Connect to the system through either of the methods listed below.
 

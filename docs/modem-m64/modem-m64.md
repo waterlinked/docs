@@ -1,3 +1,8 @@
+---
+search:
+  boost: 0.3
+---
+
 # Modem-M64
 
 The Modem-M64 is retired and no longer available for sale.

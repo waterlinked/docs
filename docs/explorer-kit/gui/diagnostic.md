@@ -1,3 +1,8 @@
+---
+search:
+  boost: 0.3
+---
+
 # Diagnostics
 
 Verify Receiver signal strength in the diagnostic page on the web GUI by going to the diagnostic tab in the side panel on the left. This view will show the signal strength from all Receivers. It should look something like this:
