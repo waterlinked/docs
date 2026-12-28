@@ -1,6 +1,6 @@
 # Electrical connection
 
-This page covers electrical connection, LED signals, wiring, shielding, and serial interface for all DVLs.
+This page covers the electrical connection for all DVLs: LED signals, wiring and pinout, power, cable shielding, and the serial interface.
 
 **First-time setup**
 
@@ -21,7 +21,7 @@ Most wiring is common across the DVL models. The serial electrical interface dif
 |               | **Flashing green light** (mostly on, slow)  | DVL has bottom lock.                                                                              |
 |               | **Flashing green light** (fast)             | DVL is in [thermal shutdown](https://docs.waterlinked.com/dvl/how-to-diagnose/#thermal-shutdown). |
 
-## Wiring interface
+## Wiring and pinout
 
 All DVL models use the same wire colors. The serial TX and RX wires carry a different electrical interface depending on the model. The last column gives the pin number on the Seacon MC8M connector, for the models where that option is available.
 
@@ -105,6 +105,8 @@ We recommend connecting the shield to the **chassis ground** of the ROV or AUV i
 Ground the shield at one end only to avoid ground loops, unless your system design requires grounding at both ends.
 
 ## Terminal / serial interface
+
+All DVL models use the same serial settings: baud rate (baudrate) 115200, 8N1 and no flow control. The electrical interface differs between the models.
 
 ### DVL A50 and DVL A125 serial interface
 

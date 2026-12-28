@@ -16,7 +16,7 @@ or setting from it. The Explorer Kit and Modem M64 are retired products.
 - [Overview](https://docs.waterlinked.com/sonar-3d/sonar-3d-15-introduction/index.md): The Water Linked Sonar 3D-15 is an advanced 3D multibeam imaging sonar designed to enhance underwater exploration and navigation.
 - [Get started Quickstart Guide](https://docs.waterlinked.com/sonar-3d/sonar-3d-15-quickstart/index.md): This guide will help you connect and access the Sonar 3D-15 GUI so you can explore its features. You can follow the steps below or watch the accompanying video.
 - [Dimensions & FOV](https://docs.waterlinked.com/sonar-3d/sonar-3d-15-mechanical/index.md): Here you should find all the information needed for a successful mechanical integration of the Sonar 3D-15 into your system.
-- [Electrical & LED](https://docs.waterlinked.com/sonar-3d/sonar-3d-15-electrical/index.md): The tables below shows the pinning of the Sonar 3D-15 interface.
+- [Electrical & LED](https://docs.waterlinked.com/sonar-3d/sonar-3d-15-electrical/index.md): The table below shows the wiring and pinout of the Sonar 3D-15 interface.
 - [Network Setup](https://docs.waterlinked.com/sonar-3d/sonar-3d-15-networking/index.md): The Sonar 3D-15 has several services available over ethernet:
 - [GUI](https://docs.waterlinked.com/sonar-3d/sonar-3d-15-gui/index.md): The GUI provides a simple no-setup solution to view the Sonar 3D-15 data and change its settings.
 - [Settings](https://docs.waterlinked.com/sonar-3d/sonar-3d-15-config/index.md): A selection of different configurable settings to adjust and fine tune your experience with the Sonar 3D-15.
@@ -42,7 +42,7 @@ or setting from it. The Explorer Kit and Modem M64 are retired products.
 - [A250](https://docs.waterlinked.com/dvl/dvl-a250/index.md): DVL A250 model page
 - [Installation](https://docs.waterlinked.com/dvl/installation/index.md): This page gives common installation guidance for all our DVLs. Use it together with the mechanical and electrical page for your specific model.
 - [Mounting interface (A100/A250)](https://docs.waterlinked.com/dvl/mounting-interface/index.md): Mounting interface for DVL A100 and DVL A250 only
-- [Electrical](https://docs.waterlinked.com/dvl/electrical/index.md): This page covers electrical connection, LED signals, wiring, shielding, and serial interface for all DVLs.
+- [Electrical](https://docs.waterlinked.com/dvl/electrical/index.md): This page covers the electrical connection for all DVLs: LED signals, wiring and pinout, power, cable shielding, and the serial interface.
 - [Network setup](https://docs.waterlinked.com/dvl/networking/index.md): The DVL has several services available over Ethernet:
 - [Axes](https://docs.waterlinked.com/dvl/axes/index.md): The axis convention is the same for all DVL models. Velocities and dead reckoning output use the vehicle frame.
 - [Range mode](https://docs.waterlinked.com/dvl/range-mode/index.md): Range mode configuration can instruct the DVL to search for bottom lock in a limited altitude range.
@@ -77,7 +77,7 @@ or setting from it. The Explorer Kit and Modem M64 are retired products.
 - [Reference frames](https://docs.waterlinked.com/underwater-gps/reference-frames/index.md): UGPS G2 outputs positions in two reference frames: a global frame and an acoustic frame.
 - [GUI](https://docs.waterlinked.com/underwater-gps/interface/ugps-gui/index.md): The UGPS comes with an easy to use Graphical User Interface that can easily be reached via wifi or ethernet. See Networking for details on how to connect to the UGPS's GUI.
 - [LED](https://docs.waterlinked.com/underwater-gps/interface/ugps-led/index.md): Only the topside box and the Locator-U1 have LED indicators.
-- [Wiring](https://docs.waterlinked.com/underwater-gps/interface/ugps-wiring/index.md): The UGPS system consistes of several hardware units. For wiring details on each unit, see Hardware setup/Components/
+- [Wiring](https://docs.waterlinked.com/underwater-gps/interface/ugps-wiring/index.md): The UGPS system consists of several hardware units. For the wiring and pinout of each unit, see Hardware setup/Components/
 - [Warnings](https://docs.waterlinked.com/underwater-gps/interface/warnings/index.md): Warnings that you might experience while using the UGPS.
 - [System setup](https://docs.waterlinked.com/underwater-gps/ugps-sys-setup/index.md): The topside should be placed outdoors with an open view to the sky, to easily achieve GPS lock. The forward direction of the topside box should be in the direction you define as forward.
 - [Power supply](https://docs.waterlinked.com/underwater-gps/power-supply/index.md): The Underwater GPS G2 can be powered using either the provided power cable connected to a 12VDC source, or with a battery (not provided).
@@ -101,7 +101,7 @@ or setting from it. The Explorer Kit and Modem M64 are retired products.
 
 - [Introduction](https://docs.waterlinked.com/modem-m16/modem-m16/index.md): The Modem M16 is a two-way, half-duplex acoustic modem operating at 10bps that can function dependably in the presence of other modems configured on distinct channels.
 - [Quickstart](https://docs.waterlinked.com/modem-m16/modem-m16-quickstart/index.md): Quickstart guide for the Modem M16
-- [Wiring interface](https://docs.waterlinked.com/modem-m16/modem-m16-wiring/index.md): The tables below shows the pinning of the Modem-M16 interface. Depending on which type is used, the wires may have different colors.
+- [Wiring interface](https://docs.waterlinked.com/modem-m16/modem-m16-wiring/index.md): The tables below show the wiring and pinout of the Modem-M16 interface. Depending on which type is used, the wires may have different colors.
 - [GUI](https://docs.waterlinked.com/modem-m16/modem-m16-gui/index.md): For simple operation and tests there is a GUI available for download at:
 - [Interface overview](https://docs.waterlinked.com/modem-m16/modem-m16-integration/index.md): This document describes an overview of how the underwater modem can be operated. The modem can be controlled using a 3.3V UART or RS422 connection.
 - [Protocol](https://docs.waterlinked.com/modem-m16/modem-m16-protocol/index.md): You can configure the modem by issuing commands over the serial link.

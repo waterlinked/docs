@@ -6,7 +6,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="This page covers electrical connection, LED signals, wiring, shielding, and serial interface for all DVLs.">
+        <meta name="description" content="This page covers the electrical connection for all DVLs: LED signals, wiring and pinout, power, cable shielding, and the serial interface.">
       
       
       
@@ -3633,7 +3633,7 @@
   <a href="#wiring-interface" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Wiring interface
+        Wiring and pinout
       
     </span>
   </a>
@@ -5705,7 +5705,7 @@
   <a href="#wiring-interface" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Wiring interface
+        Wiring and pinout
       
     </span>
   </a>
@@ -5850,7 +5850,7 @@
 
 
 <h1 id="electrical-connection">Electrical connection<a class="headerlink" href="#electrical-connection" title="Permanent link">🔗</a></h1>
-<p>This page covers electrical connection, LED signals, wiring, shielding, and serial interface for all DVLs.</p>
+<p>This page covers the electrical connection for all DVLs: LED signals, wiring and pinout, power, cable shielding, and the serial interface.</p>
 <div class="admonition tip">
 <p class="admonition-title">First-time setup</p>
 <p>New to the DVL? The <a href="../quickstart/">Quickstart</a> covers the full setup path (mount, wire, connect, open the web GUI). This page is the detailed wiring reference; to get on the network afterwards, see <a href="../networking/">Network setup</a>.</p>
@@ -5897,7 +5897,7 @@
 </tr>
 </tbody>
 </table>
-<h2 id="wiring-interface">Wiring interface<a class="headerlink" href="#wiring-interface" title="Permanent link">🔗</a></h2>
+<h2 id="wiring-interface">Wiring and pinout<a class="headerlink" href="#wiring-interface" title="Permanent link">🔗</a></h2>
 <p>All DVL models use the same wire colors. The serial TX and RX wires carry a different electrical interface depending on the model. The last column gives the pin number on the Seacon MC8M connector, for the models where that option is available.</p>
 <p><a id="common-power-and-ethernet-wires"></a><a id="model-specific-serial-wires"></a></p>
 <table>
@@ -6116,6 +6116,7 @@
 <p>We recommend connecting the shield to the <strong>chassis ground</strong> of the ROV or AUV if possible. If your system design uses a common electrical ground, that option can also be considered.</p>
 <p>Ground the shield at one end only to avoid ground loops, unless your system design requires grounding at both ends.</p>
 <h2 id="terminal-serial-interface">Terminal / serial interface<a class="headerlink" href="#terminal-serial-interface" title="Permanent link">🔗</a></h2>
+<p>All DVL models use the same serial settings: baud rate (baudrate) 115200, 8N1 and no flow control. The electrical interface differs between the models.</p>
 <h3 id="dvl-a50-and-dvl-a125-serial-interface">DVL A50 and DVL A125 serial interface<a class="headerlink" href="#dvl-a50-and-dvl-a125-serial-interface" title="Permanent link">🔗</a></h3>
 <p>DVL A50 and DVL A125 use the same 3.3 V UART interface, 5 V tolerant.</p>
 <table>

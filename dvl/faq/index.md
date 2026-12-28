@@ -33,7 +33,7 @@ ______________________________________________________________________
 
 Applies to: all DVL models
 
-Common causes include insufficient power, poor cable or connector contact, thermal shutdown, and network configuration issues.
+When the DVL disconnects or drops out during operation, the common causes are insufficient power, poor cable or connector contact, thermal shutdown, and network configuration issues.
 
 Check [Network setup](https://docs.waterlinked.com/dvl/networking/index.md), [DVL electrical connection](https://docs.waterlinked.com/dvl/electrical/index.md), and [How to diagnose](https://docs.waterlinked.com/dvl/how-to-diagnose/index.md).
 
